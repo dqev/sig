@@ -2362,7 +2362,7 @@
                                 class="basic-link" id="fnref-2" href="#fn-2">2</a></sup></p>
 
                     <div class="callout-stack">
-                        <a class="callout-link" href="/download/Sig-Regular.woff2" download="Sig-Regular.woff2">
+                        <a class="callout-link" href="fonts/Sig-Regular.woff2" download="Sig-Regular.woff2">
                             <div class="callout-inner">
                                 <p>Sig-Regular.woff2<span>21 KB &middot; Webfont</span></p>
                                 <div class="callout-arrow" aria-hidden="true">
@@ -2381,7 +2381,7 @@
                             </div>
                         </a>
 
-                        <a class="callout-link" href="/download/Sig-Regular.otf" download="Sig-Regular.otf">
+                        <a class="callout-link" href="fonts/Sig-Regular.otf" download="Sig-Regular.otf">
                             <div class="callout-inner">
                                 <p>Sig-Regular.otf<span>63 KB &middot; OpenType CFF</span></p>
                                 <div class="callout-arrow" aria-hidden="true">
@@ -2400,7 +2400,7 @@
                             </div>
                         </a>
 
-                        <a class="callout-link" href="/download/Sig-Regular.ttf" download="Sig-Regular.ttf">
+                        <a class="callout-link" href="fonts/Sig-Regular.ttf" download="Sig-Regular.ttf">
                             <div class="callout-inner">
                                 <p>Sig-Regular.ttf<span>75 KB &middot; TrueType</span></p>
                                 <div class="callout-arrow" aria-hidden="true">
@@ -2419,9 +2419,6 @@
                             </div>
                         </a>
                     </div>
-                    <p id="dlStats"
-                        style="display:none;padding-top:0.75rem;font-size:0.75rem;color:rgba(0,0,0,0.4);font-variant-numeric:tabular-nums;">
-                    </p>
 
                     <footer>
                         <h2 id="notes">Colophon</h2>
@@ -2960,25 +2957,6 @@
             }
 
             function initDownloadFeedback() {
-                const statsEl = document.getElementById("dlStats");
-
-                async function loadDownloadStats() {
-                    if (!statsEl) return;
-                    try {
-                        const res = await fetch("/api/downloads", { cache: "no-store" });
-                        if (!res.ok) return;
-                        const data = await res.json();
-                        const total = Number(data.total);
-                        if (!Number.isFinite(total)) return;
-                        statsEl.textContent = total === 1 ? "1 download" : `${total.toLocaleString()} downloads`;
-                        statsEl.style.display = "block";
-                    } catch {
-                        // Silently skip when offline or served locally without the Worker
-                    }
-                }
-
-                loadDownloadStats();
-
                 document.querySelectorAll(".callout-link[download]").forEach((link) => {
                     let t1 = null;
                     let t2 = null;
@@ -2988,7 +2966,6 @@
                         link.setAttribute("data-dl", "loading");
                         t1 = setTimeout(() => {
                             link.setAttribute("data-dl", "done");
-                            loadDownloadStats();
                             t2 = setTimeout(() => {
                                 link.removeAttribute("data-dl");
                             }, 1600);
