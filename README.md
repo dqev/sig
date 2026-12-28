@@ -5,8 +5,8 @@
 An original monoline connected signature script font with automatic live OpenType shaping as you type.
 
 - **Weight**: Regular (`400`, stroke `70` / `1000` UPM)
-- **Formats**: `OTF` (63 KB), `TTF` (75 KB), `WOFF2` (21 KB)
-- **Coverage**: Printable ASCII, curly and low quotes, en/em dashes, ellipsis, middle dot, bullet, and `ff` ligature (`108` mapped characters, `359` source glyphs, `1,488` kern rules)
+- **Formats**: `OTF` (48 KB), `TTF` (61 KB), `WOFF2` (17 KB)
+- **Coverage**: Printable ASCII, curly and low quotes, en/em dashes, ellipsis, middle dot, bullet, and `ff` ligature (`108` mapped characters, `303` glyphs, `564` kern rules)
 - **License**: SIL Open Font License 1.1 (`OFL.txt`)
 - **Website**: [sig.devc.in](https://sig.devc.in)
 - **Source**: [github.com/dqev/sig](https://github.com/dqev/sig)

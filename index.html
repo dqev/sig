@@ -955,10 +955,15 @@
             flex-direction: column;
             gap: 1.125rem;
             padding: 1.25rem;
+            min-width: 0;
+            max-width: 100%;
+            overflow: hidden;
         }
 
         .tester-input {
             width: 100%;
+            max-width: 100%;
+            min-width: 0;
             min-height: 148px;
             padding: 0.75rem 0.22em 0.5rem;
             background: transparent;
@@ -968,9 +973,26 @@
             font-weight: 400;
             line-height: 1.45;
             resize: none;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overflow-wrap: break-word;
+            word-break: break-word;
+            -webkit-overflow-scrolling: touch;
             outline: none;
             font-feature-settings: "calt" 1, "liga" 1, "kern" 1;
+        }
+
+        @media (max-width: 599px) {
+            .tester-frame {
+                padding: 1rem;
+                gap: 0.875rem;
+            }
+
+            .tester-input {
+                min-height: 112px;
+                padding: 0.5rem 0.2em 0.4rem;
+                font-size: 40px;
+            }
         }
 
         .tester-input::placeholder {
@@ -1738,6 +1760,15 @@
             margin-top: 1rem;
         }
 
+        .article .download-note {
+            padding-top: 0.875rem;
+            font-size: 0.75rem;
+            font-weight: 460;
+            line-height: 1.5;
+            letter-spacing: 0.00063rem;
+            color: rgba(0, 0, 0, 0.4);
+        }
+
         .callout-link {
             display: block;
             border-radius: 14px;
@@ -1797,65 +1828,12 @@
             overflow: visible;
         }
 
-        .callout-arrow .dl-icon,
-        .callout-arrow .dl-arc,
-        .callout-arrow .dl-check {
-            transform-box: fill-box;
-            transform-origin: center;
-            transition: opacity 0.2s ease, transform 0.24s var(--glide), stroke-dashoffset 0.28s var(--glide);
-        }
-
-        .callout-arrow .dl-arc {
-            opacity: 0;
-            transform: scale(0.7);
-        }
-
-        .callout-arrow .dl-check {
-            opacity: 0;
-            stroke-dasharray: 1;
-            stroke-dashoffset: 1;
-        }
-
-        @keyframes dlSpin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        .callout-link[data-dl="loading"] .callout-arrow,
-        .callout-link[data-dl="done"] .callout-arrow {
-            color: var(--ink);
-            transform: none;
-        }
-
-        .callout-link[data-dl="loading"] .dl-icon,
-        .callout-link[data-dl="done"] .dl-icon {
-            opacity: 0;
-            transform: scale(0.55) translateY(2px);
-        }
-
-        .callout-link[data-dl="loading"] .dl-arc {
-            opacity: 1;
-            transform: scale(1);
-            animation: dlSpin 0.68s linear infinite;
-        }
-
-        .callout-link[data-dl="done"] .dl-arc {
-            opacity: 0;
-            transform: scale(0.8);
-        }
-
-        .callout-link[data-dl="done"] .dl-check {
-            opacity: 1;
-            stroke-dashoffset: 0;
-        }
-
         @media (hover: hover) {
             .callout-link:hover .callout-inner {
                 background: rgba(0, 0, 0, 0.068);
             }
 
-            .callout-link:not([data-dl]):hover .callout-arrow {
+            .callout-link:hover .callout-arrow {
                 color: var(--ink);
                 transform: translateY(1.5px);
             }
@@ -2304,10 +2282,10 @@
                         <dd>900 / -440</dd>
                         <dt>x-height / cap height</dt>
                         <dd>300 / 720</dd>
-                        <dt>Source glyphs</dt>
-                        <dd>359 (108 mapped)</dd>
+                        <dt>Glyphs</dt>
+                        <dd>303 (108 mapped)</dd>
                         <dt>Kerning pairs</dt>
-                        <dd>1,488</dd>
+                        <dd>564</dd>
                         <dt>Formats</dt>
                         <dd>OTF &middot; TTF &middot; WOFF2</dd>
                         <dt>License</dt>
@@ -2322,7 +2300,7 @@
                             </span></div>
                     </div>
 
-                    <p>Load the 21 KB WOFF2 webfont with a TTF fallback. Keep <code>calt</code>, <code>liga</code>, and
+                    <p>Load the 17 KB WOFF2 webfont with a TTF fallback. Keep <code>calt</code>, <code>liga</code>, and
                         <code>kern</code> enabled so words join continuously.
                     </p>
 
@@ -2364,17 +2342,11 @@
                     <div class="callout-stack">
                         <a class="callout-link" href="fonts/Sig-Regular.woff2" download="Sig-Regular.woff2">
                             <div class="callout-inner">
-                                <p>Sig-Regular.woff2<span>21 KB &middot; Webfont</span></p>
+                                <p>Sig-Regular.woff2<span>17 KB &middot; Webfont</span></p>
                                 <div class="callout-arrow" aria-hidden="true">
                                     <svg viewBox="0 0 16 16" fill="none">
-                                        <path class="dl-icon"
-                                            d="M8 2.75V10.75M8 10.75L4.75 7.5M8 10.75L11.25 7.5M3.25 13H12.75"
+                                        <path d="M8 2.75V10.75M8 10.75L4.75 7.5M8 10.75L11.25 7.5M3.25 13H12.75"
                                             stroke="currentColor" stroke-width="1.35" stroke-linecap="round"
-                                            stroke-linejoin="round" />
-                                        <circle class="dl-arc" cx="8" cy="8" r="5.25" stroke="currentColor"
-                                            stroke-width="1.35" stroke-linecap="round" stroke-dasharray="22 12" />
-                                        <path class="dl-check" d="M4.5 8.25L7 10.75L11.75 5.5" pathLength="1"
-                                            stroke="currentColor" stroke-width="1.45" stroke-linecap="round"
                                             stroke-linejoin="round" />
                                     </svg>
                                 </div>
@@ -2383,17 +2355,11 @@
 
                         <a class="callout-link" href="fonts/Sig-Regular.otf" download="Sig-Regular.otf">
                             <div class="callout-inner">
-                                <p>Sig-Regular.otf<span>63 KB &middot; OpenType CFF</span></p>
+                                <p>Sig-Regular.otf<span>48 KB &middot; OpenType CFF</span></p>
                                 <div class="callout-arrow" aria-hidden="true">
                                     <svg viewBox="0 0 16 16" fill="none">
-                                        <path class="dl-icon"
-                                            d="M8 2.75V10.75M8 10.75L4.75 7.5M8 10.75L11.25 7.5M3.25 13H12.75"
+                                        <path d="M8 2.75V10.75M8 10.75L4.75 7.5M8 10.75L11.25 7.5M3.25 13H12.75"
                                             stroke="currentColor" stroke-width="1.35" stroke-linecap="round"
-                                            stroke-linejoin="round" />
-                                        <circle class="dl-arc" cx="8" cy="8" r="5.25" stroke="currentColor"
-                                            stroke-width="1.35" stroke-linecap="round" stroke-dasharray="22 12" />
-                                        <path class="dl-check" d="M4.5 8.25L7 10.75L11.75 5.5" pathLength="1"
-                                            stroke="currentColor" stroke-width="1.45" stroke-linecap="round"
                                             stroke-linejoin="round" />
                                     </svg>
                                 </div>
@@ -2402,23 +2368,22 @@
 
                         <a class="callout-link" href="fonts/Sig-Regular.ttf" download="Sig-Regular.ttf">
                             <div class="callout-inner">
-                                <p>Sig-Regular.ttf<span>75 KB &middot; TrueType</span></p>
+                                <p>Sig-Regular.ttf<span>61 KB &middot; TrueType</span></p>
                                 <div class="callout-arrow" aria-hidden="true">
                                     <svg viewBox="0 0 16 16" fill="none">
-                                        <path class="dl-icon"
-                                            d="M8 2.75V10.75M8 10.75L4.75 7.5M8 10.75L11.25 7.5M3.25 13H12.75"
+                                        <path d="M8 2.75V10.75M8 10.75L4.75 7.5M8 10.75L11.25 7.5M3.25 13H12.75"
                                             stroke="currentColor" stroke-width="1.35" stroke-linecap="round"
-                                            stroke-linejoin="round" />
-                                        <circle class="dl-arc" cx="8" cy="8" r="5.25" stroke="currentColor"
-                                            stroke-width="1.35" stroke-linecap="round" stroke-dasharray="22 12" />
-                                        <path class="dl-check" d="M4.5 8.25L7 10.75L11.75 5.5" pathLength="1"
-                                            stroke="currentColor" stroke-width="1.45" stroke-linecap="round"
                                             stroke-linejoin="round" />
                                     </svg>
                                 </div>
                             </div>
                         </a>
                     </div>
+
+                    <p class="download-note">Why larger than a basic sans font? Geometric sans fonts store one straight
+                        outline per letter, while connected cursive scripts store multiple pre-joined shapes for each
+                        character (start, middle, end, high-waist, and doubled forms) plus rounded cubic curves. Sig
+                        bakes 303 active outlines for 108 characters, compressed to 17 KB in WOFF2.</p>
 
                     <footer>
                         <h2 id="notes">Colophon</h2>
@@ -2592,9 +2557,20 @@
                 const presetBtns = Array.from(document.querySelectorAll(".js-preset"));
                 const frame = input.closest(".frame");
 
+                if (window.innerWidth < 600) {
+                    sizeRange.value = "40";
+                    sizeOut.textContent = "40px";
+                    input.style.fontSize = "40px";
+                }
+
                 function autoResize() {
+                    const isMobile = window.innerWidth < 600;
+                    const minH = isMobile ? 112 : 148;
+                    const maxH = isMobile ? 320 : 520;
                     input.style.height = "auto";
-                    input.style.height = Math.max(148, input.scrollHeight) + "px";
+                    const nextH = Math.min(maxH, Math.max(minH, input.scrollHeight));
+                    input.style.height = nextH + "px";
+                    input.style.overflowY = input.scrollHeight > maxH ? "auto" : "hidden";
                     if (window.Squircle && frame) {
                         Squircle.apply(frame, {
                             pill: false,
@@ -2621,6 +2597,7 @@
                 });
 
                 input.addEventListener("input", autoResize);
+                window.addEventListener("resize", autoResize, { passive: true });
 
                 presetBtns.forEach((btn) => {
                     btn.addEventListener("click", () => {
@@ -2956,30 +2933,11 @@
                 updateScroll();
             }
 
-            function initDownloadFeedback() {
-                document.querySelectorAll(".callout-link[download]").forEach((link) => {
-                    let t1 = null;
-                    let t2 = null;
-                    link.addEventListener("click", () => {
-                        clearTimeout(t1);
-                        clearTimeout(t2);
-                        link.setAttribute("data-dl", "loading");
-                        t1 = setTimeout(() => {
-                            link.setAttribute("data-dl", "done");
-                            t2 = setTimeout(() => {
-                                link.removeAttribute("data-dl");
-                            }, 1600);
-                        }, 680);
-                    });
-                });
-            }
-
             function boot() {
                 initTester();
                 initMockups();
                 initGlyphs();
                 initCopyButton();
-                initDownloadFeedback();
                 initToc();
                 applySquircles();
 

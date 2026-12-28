@@ -274,8 +274,36 @@ def finalize_one(src_path: Path, out_path: Path, style: str, fea_path: Path, exp
     # 3. Compile OpenType features (init, fina, liga, calt, kern, ss01, salt)
     addOpenTypeFeatures(font, str(fea_path))
 
+    # 3b. Bake lean production font: keep only default calt + liga + kern features,
+    # drop dormant stylistic alternates (.ss01, .salt) and unreachable disconnected .conn
+    # caps, drop unused debug glyph names (post v3.0 on TTF), and retain all Unicode & metadata.
+    from fontTools.subset import Options, Subsetter
+
+    drop_glyphs = {
+        n
+        for n in font.getGlyphOrder()
+        if n.endswith((".ss01", ".salt"))
+        or n in ("D.conn", "F.conn", "I.conn", "P.conn", "T.conn")
+    }
+    keep_glyphs = [n for n in font.getGlyphOrder() if n not in drop_glyphs]
+    opts = Options()
+    opts.layout_features = ["calt", "liga", "kern"]
+    opts.name_IDs = ["*"]
+    opts.name_legacy = True
+    opts.name_languages = ["*"]
+    opts.notdef_glyph = True
+    opts.notdef_outline = True
+    opts.glyph_names = False
+    opts.hinting = False
+    opts.desubroutinize = False
+    opts.drop_tables = ["FFTM", "DSIG"]
+    subsetter = Subsetter(options=opts)
+    subsetter.populate(glyphs=keep_glyphs)
+    subsetter.subset(font)
+
     # 4. Ensure TrueType smart dropout prep program + optimal ClearType/DirectWrite gasp
     if "glyf" in font:
+        font["post"].formatType = 3.0
         prep = newTable("prep")
         prep.program = ttProgram.Program()
         prep.program.fromBytecode([0xB8, 0x01, 0xFF, 0x85, 0xB0, 0x04, 0x8D])
@@ -283,6 +311,9 @@ def finalize_one(src_path: Path, out_path: Path, style: str, fea_path: Path, exp
         gasp = newTable("gasp")
         gasp.gaspRange = {65535: 0x000F}
         font["gasp"] = gasp
+
+    # Re-apply exact CFF metadata after subsetting (keep BlueValues/FontName intact)
+    set_cff_names(font, style, family, full_name, ps_name)
 
     # 5. Drop empty/useless tables if present
     for tbl in ("FFTM", "DSIG"):
@@ -293,6 +324,7 @@ def finalize_one(src_path: Path, out_path: Path, style: str, fea_path: Path, exp
     hmtx = font["hmtx"]
     widths = [w for g, (w, _) in hmtx.metrics.items() if w > 0 and g != ".notdef"]
     if widths:
+        os2 = font["OS/2"]
         os2.xAvgCharWidth = int(round(sum(widths) / len(widths)))
 
     out_path.parent.mkdir(parents=True, exist_ok=True)

@@ -9,7 +9,7 @@
 - License: SIL Open Font License 1.1 (https://openfontlicense.org)
 - Source: https://github.com/dqev/sig
 - Website: https://sig.devc.in/
-- Coverage: 108 Unicode-mapped characters (full printable ASCII, non-breaking space, curly and low quotes, en/em dashes, ellipsis, middle dot, bullet, and `ff` ligature); 359 generated source glyphs; 1,488 kerning rules.
+- Coverage: 108 Unicode-mapped characters (full printable ASCII, non-breaking space, curly and low quotes, en/em dashes, ellipsis, middle dot, bullet, and `ff` ligature); 303 glyphs (OTF) / 305 (TTF/WOFF2); 564 kerning pairs.
 - Vertical metrics: UPM 1000, ascender 900, descender -440, lineGap 0, x-height 300, cap-height 720.
 
 ## OpenType Features
@@ -20,9 +20,9 @@
 
 ## Downloads
 
-- [Sig-Regular.woff2](https://sig.devc.in/fonts/Sig-Regular.woff2): 21 KB webfont (362 glyphs)
-- [Sig-Regular.otf](https://sig.devc.in/fonts/Sig-Regular.otf): 63 KB OpenType CFF (360 glyphs)
-- [Sig-Regular.ttf](https://sig.devc.in/fonts/Sig-Regular.ttf): 75 KB TrueType (362 glyphs)
+- [Sig-Regular.woff2](https://sig.devc.in/fonts/Sig-Regular.woff2): 17 KB webfont (305 glyphs)
+- [Sig-Regular.otf](https://sig.devc.in/fonts/Sig-Regular.otf): 48 KB OpenType CFF (303 glyphs)
+- [Sig-Regular.ttf](https://sig.devc.in/fonts/Sig-Regular.ttf): 61 KB TrueType (305 glyphs)
 
 ## Docs
 
