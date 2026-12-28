@@ -1,0 +1,49 @@
+# Sig
+
+> An original monoline connected signature script font with automatic live OpenType shaping as you type. Free and open source under the SIL Open Font License 1.1.
+
+## Overview
+
+- Name: Sig (Regular 400, stroke width 70 / 1000 UPM)
+- Version: 1.000
+- License: SIL Open Font License 1.1 (https://openfontlicense.org)
+- Source: https://github.com/dqev/sig
+- Website: https://sig.devc.in/
+- Coverage: 108 Unicode-mapped characters (full printable ASCII, non-breaking space, curly and low quotes, en/em dashes, ellipsis, middle dot, bullet, and `ff` ligature); 359 generated source glyphs; 1,488 kerning rules.
+- Vertical metrics: UPM 1000, ascender 900, descender -440, lineGap 0, x-height 300, cap-height 720.
+
+## OpenType Features
+
+- `calt` (ON by default): Automatic live cursive shaping, 21 smooth zero-inflection connected capitals (`D F I P T` stay disconnected and kerned), high-waist joins after `b o v w` (including `ff` and `tt`), subtle doubled-letter alternates (`c d e g l m n p r s`), and word-start/end strokes.
+- `liga` (ON by default): Flowing `ff` and `tt` ligatures with initial, high-waist, and final forms.
+- `kern` (ON by default): Capital pairs, disconnected capitals, stylistic alternates, and punctuation kerning.
+
+## Downloads
+
+- [Sig-Regular.woff2](https://sig.devc.in/fonts/Sig-Regular.woff2): 21 KB webfont (362 glyphs)
+- [Sig-Regular.otf](https://sig.devc.in/fonts/Sig-Regular.otf): 63 KB OpenType CFF (360 glyphs)
+- [Sig-Regular.ttf](https://sig.devc.in/fonts/Sig-Regular.ttf): 75 KB TrueType (362 glyphs)
+
+## Docs
+
+- [License (OFL.txt)](https://sig.devc.in/OFL.txt): SIL Open Font License 1.1 text
+- [Fontlog](https://sig.devc.in/FONTLOG.txt): Release notes and design history
+- [README](https://sig.devc.in/README.md): Quick start CSS and rebuild instructions
+
+## Usage (CSS)
+
+```css
+@font-face {
+  font-family: "Sig";
+  src: url("fonts/Sig-Regular.woff2") format("woff2"),
+       url("fonts/Sig-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.signature {
+  font-family: "Sig", cursive;
+  font-feature-settings: "calt" 1, "liga" 1, "kern" 1;
+}
+```

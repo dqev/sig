@@ -10,6 +10,8 @@
     <meta name="keywords"
         content="Sig font, signature font, monoline script font, cursive font, OpenType script, free script font, SIL OFL font, webfont, WOFF2, OTF, TTF">
     <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sig.devc.in/">
+    <link rel="sitemap" type="application/xml" href="sitemap.xml">
     <meta name="theme-color" content="#fdfdfc">
     <meta name="color-scheme" content="only light">
 
@@ -19,7 +21,8 @@
     <meta property="og:title" content="Sig - Monoline Signature Script Font">
     <meta property="og:description"
         content="Original monoline connected signature script with automatic live OpenType joins. Free under SIL OFL 1.1 (WOFF2, OTF, TTF).">
-    <meta property="og:image" content="assets/og-image.jpeg">
+    <meta property="og:url" content="https://sig.devc.in/">
+    <meta property="og:image" content="https://sig.devc.in/assets/og-image.jpeg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="640">
@@ -30,12 +33,17 @@
     <meta name="twitter:title" content="Sig - Monoline Signature Script Font">
     <meta name="twitter:description"
         content="Original monoline connected signature script with automatic live OpenType joins. Free under SIL OFL 1.1.">
-    <meta name="twitter:image" content="assets/og-image.jpeg">
+    <meta name="twitter:image" content="https://sig.devc.in/assets/og-image.jpeg">
     <meta name="twitter:image:alt" content="Sincerely set in the Sig monoline signature script font">
 
-    <!-- Minimal inline SVG favicon -->
-    <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2216%22%20fill=%22%23111111%22/%3E%3Cg%20transform=%22translate(15.00%2046.17)%20scale(0.0944)%22%3E%3Cpath%20d=%22M0%20-140%20C60%20-180%20150%20-255%20175%20-330%20C190%20-240%20325%20-180%20275%20-70%20C225%2030%2075%2010%2040%20-55%20C125%2020%20275%20-55%20360%20-140%22%20fill=%22none%22%20stroke=%22%23fdfdfc%22%20stroke-width=%2270%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/g%3E%3C/svg%3E">
+    <!-- Favicons & Web App Manifest -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+    <link rel="manifest" href="assets/site.webmanifest">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -49,7 +57,9 @@
       "isAccessibleForFree": true,
       "license": "https://openfontlicense.org",
       "encodingFormat": ["font/woff2", "font/otf", "font/ttf"],
-      "image": "assets/og-image.jpeg"
+      "url": "https://sig.devc.in/",
+      "sameAs": ["https://github.com/dqev/sig"],
+      "image": "https://sig.devc.in/assets/og-image.jpeg"
     }
     </script>
 
@@ -1065,62 +1075,74 @@
 
         /* In use - full-card textured paper UIs */
         .mock-stage {
-            --paper-bg: #f6f3ec;
-            --paper-grain: 0.72;
-            --paper-edge: rgba(64, 48, 28, 0.08);
+            --paper-bg: #f3efe5;
+            --paper-img: url("assets/cotton-paper.svg");
             --paper-vignette: rgba(120, 96, 62, 0.05);
             --mock-ink: #18181b;
+            --mock-text: rgba(17, 17, 17, 0.84);
+            --mock-lead: rgba(17, 17, 17, 0.62);
+            --mock-meta: rgba(0, 0, 0, 0.4);
+            --mock-rule: rgba(0, 0, 0, 0.08);
+            --mock-line: rgba(0, 0, 0, 0.2);
+            --mock-muted: rgba(0, 0, 0, 0.3);
             display: flex;
             flex-direction: column;
             gap: 0.875rem;
             margin: 1rem 0 0.5rem;
         }
 
-        .mock-stage[data-paper="warm"] {
-            --paper-bg: #eee6d6;
-            --paper-grain: 0.88;
-            --paper-edge: rgba(74, 52, 24, 0.11);
-            --paper-vignette: rgba(120, 86, 44, 0.08);
+        .mock-stage[data-paper="blue"] {
+            --paper-bg: #203886;
+            --paper-img: url("assets/blue-paper.svg");
+            --paper-vignette: rgba(6, 14, 48, 0.18);
+            --mock-ink: #F4F1E8;
+            --mock-text: rgba(244, 241, 232, 0.9);
+            --mock-lead: rgba(244, 241, 232, 0.72);
+            --mock-meta: rgba(244, 241, 232, 0.56);
+            --mock-rule: rgba(244, 241, 232, 0.14);
+            --mock-line: rgba(244, 241, 232, 0.34);
+            --mock-muted: rgba(244, 241, 232, 0.44);
         }
 
-        .mock-stage[data-paper="white"] {
-            --paper-bg: #fafaf8;
-            --paper-grain: 0.48;
-            --paper-edge: rgba(0, 0, 0, 0.075);
-            --paper-vignette: rgba(0, 0, 0, 0.02);
+        .mock-stage[data-paper="black"] {
+            --paper-bg: #161617;
+            --paper-img: url("assets/black-paper.svg");
+            --paper-vignette: rgba(0, 0, 0, 0.28);
+            --mock-ink: #F4F1E8;
+            --mock-text: rgba(244, 241, 232, 0.88);
+            --mock-lead: rgba(244, 241, 232, 0.68);
+            --mock-meta: rgba(244, 241, 232, 0.5);
+            --mock-rule: rgba(244, 241, 232, 0.12);
+            --mock-line: rgba(244, 241, 232, 0.28);
+            --mock-muted: rgba(244, 241, 232, 0.4);
         }
 
         .mock-stage[data-ink="blue"] {
             --mock-ink: #1d3c78;
         }
 
+        .mock-stage[data-paper="blue"][data-ink="blue"],
+        .mock-stage[data-paper="black"][data-ink="blue"] {
+            --mock-ink: #b9d2ff;
+        }
+
         .mock-stage[data-ink="graphite"] {
             --mock-ink: #4a4b47;
+        }
+
+        .mock-stage[data-paper="blue"][data-ink="graphite"],
+        .mock-stage[data-paper="black"][data-ink="graphite"] {
+            --mock-ink: rgba(244, 241, 232, 0.72);
         }
 
         .paper-sheet {
             position: relative;
             margin: 0;
-            background-color: var(--paper-bg);
+            background: var(--paper-bg) var(--paper-img) center / cover no-repeat;
             border-radius: var(--frame-radius);
             overflow: hidden;
             isolation: isolate;
             transition: background-color 0.24s ease;
-        }
-
-        .paper-sheet::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            opacity: var(--paper-grain);
-            mix-blend-mode: multiply;
-            background-image:
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23fffef9' surfaceScale='1.6' result='l'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)'/%3E%3C/svg%3E"),
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035 0.09' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23f)' opacity='0.09'/%3E%3C/svg%3E");
-            background-size: 220px 220px, 320px 320px;
-            transition: opacity 0.24s ease;
         }
 
         .paper-sheet::after {
@@ -1169,13 +1191,13 @@
             font-size: 0.6875rem;
             font-weight: 460;
             letter-spacing: 0.01em;
-            color: rgba(0, 0, 0, 0.38);
+            color: var(--mock-meta);
             font-variant-numeric: tabular-nums;
         }
 
         .mock-letter-rule {
             height: 1px;
-            background: rgba(0, 0, 0, 0.075);
+            background: var(--mock-rule);
         }
 
         .mock-letter-body {
@@ -1186,7 +1208,16 @@
             font-weight: 460;
             line-height: 1.6;
             letter-spacing: -0.004rem;
-            color: rgba(17, 17, 17, 0.84);
+            color: var(--mock-text);
+            transition: color 0.2s ease;
+        }
+
+        .article .mock-letter-body p {
+            color: var(--mock-text);
+            font-size: inherit;
+            line-height: inherit;
+            letter-spacing: inherit;
+            transition: color 0.2s ease;
         }
 
         .mock-signoff {
@@ -1198,7 +1229,7 @@
 
         .mock-signoff-lead {
             font-size: 0.8125rem;
-            color: rgba(17, 17, 17, 0.62);
+            color: var(--mock-lead);
         }
 
         .mock-sig-ink {
@@ -1217,7 +1248,7 @@
 
         .mock-letter-name {
             font-size: 0.6875rem;
-            color: rgba(0, 0, 0, 0.4);
+            color: var(--mock-meta);
             letter-spacing: 0.01em;
         }
 
@@ -1241,14 +1272,14 @@
             align-items: flex-end;
             gap: 0.5rem;
             padding: 1.5rem 0 0.22rem;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid var(--mock-line);
         }
 
         .mock-sign-x {
             font-family: var(--font-primary);
             font-size: 0.8125rem;
             font-weight: 400;
-            color: rgba(0, 0, 0, 0.3);
+            color: var(--mock-muted);
             line-height: 1;
             padding-bottom: 0.5rem;
             user-select: none;
@@ -1270,7 +1301,7 @@
         }
 
         .mock-sign-input::placeholder {
-            color: rgba(0, 0, 0, 0.2);
+            color: var(--mock-muted);
         }
 
         .mock-sign-foot {
@@ -1279,7 +1310,7 @@
             justify-content: space-between;
             gap: 1rem;
             font-size: 0.6875rem;
-            color: rgba(0, 0, 0, 0.4);
+            color: var(--mock-meta);
             font-variant-numeric: tabular-nums;
         }
 
@@ -1304,7 +1335,7 @@
             font-weight: 460;
             letter-spacing: 0.06em;
             text-transform: uppercase;
-            color: rgba(0, 0, 0, 0.36);
+            color: var(--mock-meta);
         }
 
         /* Mock controls */
@@ -2079,15 +2110,15 @@
                                     <span class="mock-control-label">Paper</span>
                                     <button class="fd-tab js-paper" type="button" data-paper="cotton"
                                         aria-pressed="true">Cotton</button>
-                                    <button class="fd-tab js-paper" type="button" data-paper="warm"
-                                        aria-pressed="false">Warm</button>
-                                    <button class="fd-tab js-paper" type="button" data-paper="white"
-                                        aria-pressed="false">White</button>
+                                    <button class="fd-tab js-paper" type="button" data-paper="blue"
+                                        aria-pressed="false">Blue</button>
+                                    <button class="fd-tab js-paper" type="button" data-paper="black"
+                                        aria-pressed="false">Black</button>
                                 </div>
                             </div>
                         </section>
-                        <figcaption data-frame-note="">Procedural cotton grain rendered in pure CSS with zero image
-                            assets.</figcaption>
+                        <figcaption data-frame-note="">Textured SVG paper stocks matching <code>blue-paper.svg</code>,
+                            around 1 KB each.</figcaption>
                     </figure>
 
                     <!-- Features -->
@@ -2354,7 +2385,8 @@
                         <h2 id="notes">Colophon</h2>
                         <p>Sig v1.000. Centerlines expanded with FontForge and finalized with fontTools;
                             verified with HarfBuzz shaping checks across OTF, TTF, and WOFF2.</p>
-                        <p>Interface set in FT Regola Neue alongside Sig.</p>
+                        <p>Interface set in FT Regola Neue alongside Sig. Source on <a class="basic-link"
+                                href="https://github.com/dqev/sig" target="_blank" rel="noopener">GitHub</a>.</p>
                     </footer>
 
                     <section data-footnotes="true" class="footnotes">

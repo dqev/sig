@@ -45,6 +45,9 @@ def set_names(font: TTFont, style: str):
     )
     lic_url = "https://openfontlicense.org"
 
+    vendor_url = "https://sig.devc.in"
+    designer_url = "https://github.com/dqev/sig"
+
     records = {
         0: copyright_str,
         1: rib_family,
@@ -56,6 +59,8 @@ def set_names(font: TTFont, style: str):
         8: "Dev Chauhan",
         9: "Dev Chauhan",
         10: desc,
+        11: vendor_url,
+        12: designer_url,
         13: lic,
         14: lic_url,
         16: family,
