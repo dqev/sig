@@ -1,0 +1,2937 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sig - Monoline Signature Script Font</title>
+    <meta name="description"
+        content="Sig is a free, open-source monoline signature script font with automatic live OpenType cursive joins, flowing ligatures, and contextual capitals. Released under SIL OFL 1.1.">
+    <meta name="keywords"
+        content="Sig font, signature font, monoline script font, cursive font, OpenType script, free script font, SIL OFL font, webfont, WOFF2, OTF, TTF">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#fdfdfc">
+    <meta name="color-scheme" content="only light">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sig">
+    <meta property="og:title" content="Sig - Monoline Signature Script Font">
+    <meta property="og:description"
+        content="Original monoline connected signature script with automatic live OpenType joins. Free under SIL OFL 1.1 (WOFF2, OTF, TTF).">
+    <meta property="og:image" content="assets/og-image.jpeg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Sincerely set in the Sig monoline signature script font">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sig - Monoline Signature Script Font">
+    <meta name="twitter:description"
+        content="Original monoline connected signature script with automatic live OpenType joins. Free under SIL OFL 1.1.">
+    <meta name="twitter:image" content="assets/og-image.jpeg">
+    <meta name="twitter:image:alt" content="Sincerely set in the Sig monoline signature script font">
+
+    <!-- Minimal inline SVG favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2216%22%20fill=%22%23111111%22/%3E%3Cg%20transform=%22translate(15.00%2046.17)%20scale(0.0944)%22%3E%3Cpath%20d=%22M0%20-140%20C60%20-180%20150%20-255%20175%20-330%20C190%20-240%20325%20-180%20275%20-70%20C225%2030%2075%2010%2040%20-55%20C125%2020%20275%20-55%20360%20-140%22%20fill=%22none%22%20stroke=%22%23fdfdfc%22%20stroke-width=%2270%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/g%3E%3C/svg%3E">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Sig",
+      "alternateName": "Sig Regular",
+      "description": "Original monoline connected signature-style cursive script font with automatic live OpenType shaping, flowing ligatures, and contextual capitals.",
+      "version": "1.000",
+      "isAccessibleForFree": true,
+      "license": "https://openfontlicense.org",
+      "encodingFormat": ["font/woff2", "font/otf", "font/ttf"],
+      "image": "assets/og-image.jpeg"
+    }
+    </script>
+
+    <link rel="preload" href="assets/regola.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/Sig-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+    <style>
+        @font-face {
+            font-family: "Regola Fallback";
+            src: local("Arial");
+            ascent-override: 93.70%;
+            descent-override: 23.42%;
+            line-gap-override: 0.00%;
+            size-adjust: 102.46%;
+        }
+
+        @font-face {
+            font-family: "FT Regola Neue";
+            src: url("assets/regola.woff2") format("woff2");
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Sig";
+            src: url("fonts/Sig-Regular.woff2") format("woff2"),
+                url("fonts/Sig-Regular.ttf") format("truetype");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --font-regola: "FT Regola Neue", "Regola Fallback";
+            --font-fallback: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-primary: var(--font-regola), var(--font-fallback);
+            --font-sig: "Sig", cursive;
+            --font-code: "SF Mono", "SFMono-Regular", "Consolas", "Liberation Mono", Menlo, Courier, monospace;
+            --font-body: var(--font-primary);
+
+            --body-color: #111;
+            --body-bg: #fdfdfc;
+            --heading-color: #111;
+            --focus-color: rgba(0, 122, 255, 0.5);
+            --selection-color: #111;
+            --selection-bg: #ededed;
+
+            --ink: #111;
+            --dim: rgba(0, 0, 0, 0.42);
+            --rule: #efefec;
+            --soft: cubic-bezier(0.2, 0.6, 0.2, 1);
+            --glide: cubic-bezier(0.22, 1, 0.36, 1);
+
+            --size: 0.875rem;
+            --lead: 1.25rem;
+            --weight: 460;
+            --track: -0.00563rem;
+            --col: 34.375rem;
+            --gap: 5rem;
+
+            --frame-fill: #f9f9f8;
+            --frame-radius: 16px;
+            --frame-note-gap: 0.875rem;
+        }
+
+        *,
+        *::before,
+        *::after {
+            outline: 0;
+            padding: 0;
+            margin: 0;
+            border: 0;
+            box-sizing: border-box;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+
+        ul,
+        ol {
+            list-style: none;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: transparent;
+            border-radius: 100px;
+        }
+
+        :hover::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.15);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        ::selection {
+            color: var(--selection-color);
+            background: var(--selection-bg);
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--focus-color);
+        }
+
+        html {
+            color-scheme: only light;
+            background: var(--body-bg);
+            color: var(--body-color);
+            scroll-behavior: smooth;
+            scroll-padding-top: 5.25rem;
+            overflow-anchor: none;
+        }
+
+        html,
+        html body {
+            min-height: 100%;
+        }
+
+        body {
+            overflow-y: scroll;
+            font-size: 16px;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+            text-size-adjust: none;
+            font-family: var(--font-body);
+            font-weight: 460;
+            background: var(--body-bg);
+            color: var(--body-color);
+        }
+
+        button,
+        input,
+        textarea {
+            appearance: none;
+            -webkit-appearance: none;
+            font-family: var(--font-body);
+        }
+
+        button {
+            cursor: pointer;
+            background: none;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: -100px;
+            left: 1rem;
+            z-index: 1200;
+            padding: 0.5rem 0.875rem;
+            border-radius: 999px;
+            background: var(--ink);
+            color: var(--body-bg);
+            font-size: var(--size);
+            font-weight: var(--weight);
+            line-height: 1;
+        }
+
+        .skip-link:focus {
+            top: 1rem;
+        }
+
+        @keyframes staggerIn {
+            0% {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes calm-in {
+            0% {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInOut {
+
+            0%,
+            to {
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes activeIn {
+            0% {
+                transform: scale(0.94);
+            }
+
+            50% {
+                transform: scale(1.03);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .site-frame {
+            padding: 5rem 1rem 5.5rem;
+            max-width: 36.375rem;
+            margin: 0 auto;
+        }
+
+        @media screen and (max-width: 768px) {
+            .site-frame {
+                padding: 2rem 1.25rem 5.5rem;
+            }
+        }
+
+        .site-frame::before {
+            content: "";
+            pointer-events: none;
+            z-index: 9;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8rem;
+            background: linear-gradient(180deg,
+                    #fdfdfc 0%,
+                    rgba(253, 253, 252, 0.738) 19%,
+                    rgba(253, 253, 252, 0.541) 34%,
+                    rgba(253, 253, 252, 0.382) 47%,
+                    rgba(253, 253, 252, 0.278) 56.5%,
+                    rgba(253, 253, 252, 0.194) 65%,
+                    rgba(253, 253, 252, 0.126) 73%,
+                    rgba(253, 253, 252, 0.075) 80.2%,
+                    rgba(253, 253, 252, 0.042) 86.1%,
+                    rgba(253, 253, 252, 0.021) 91%,
+                    rgba(253, 253, 252, 0.008) 95.2%,
+                    rgba(253, 253, 252, 0.002) 98.2%,
+                    rgba(253, 253, 252, 0) 100%);
+        }
+
+        @media screen and (max-width: 768px) {
+            .site-frame::before {
+                height: 2.5rem;
+            }
+        }
+
+        .page-shell {
+            position: relative;
+        }
+
+        /* Desktop left-margin TOC & mobile floating glass island */
+        .toc-rail {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            right: calc(50% + var(--col) / 2 + var(--gap));
+            text-align: right;
+            z-index: 10;
+            font-family: var(--font-primary);
+            font-size: 0.8125rem;
+            line-height: 1.5rem;
+            font-weight: 460;
+            letter-spacing: -0.005rem;
+            animation: calm-in 0.8s var(--soft) both;
+        }
+
+        .toc-rail a {
+            display: block;
+            color: rgba(0, 0, 0, 0.34);
+            padding: 0.125rem 0;
+            transition: color 0.16s ease;
+        }
+
+        .toc-rail a:hover,
+        .toc-rail a[data-now] {
+            color: var(--ink);
+        }
+
+        .toc-rail a[data-now] {
+            font-weight: 500;
+        }
+
+        @media (max-width: 899px) {
+            .toc-rail {
+                display: none;
+            }
+        }
+
+        .en-float {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            right: 0;
+            bottom: 1.5rem;
+            --en-h: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 0.5rem;
+            pointer-events: none;
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(0.5rem);
+            transition: transform 0.52s var(--glide), opacity 0.3s ease, visibility 0s 0.3s;
+            font-family: var(--font-primary);
+            font-size: 0.8125rem;
+            line-height: 1.125rem;
+            font-weight: 460;
+            letter-spacing: -0.006rem;
+        }
+
+        @media (min-width: 900px) {
+            .en-float {
+                display: none;
+            }
+        }
+
+        .en-float[data-on] {
+            visibility: visible;
+            opacity: 1;
+            transform: none;
+            transition-delay: 0s;
+        }
+
+        .en-glass {
+            position: relative;
+            background: hsla(60, 20%, 99%, 0.45);
+            backdrop-filter: blur(10px) contrast(0.7) brightness(1.2) saturate(1.9);
+            -webkit-backdrop-filter: blur(10px) contrast(0.7) brightness(1.2) saturate(1.9);
+            box-shadow:
+                0 0 0 0.5px rgba(0, 0, 0, 0.07),
+                0 1px 2px rgba(0, 0, 0, 0.04),
+                0 6px 14px -4px rgba(0, 0, 0, 0.07),
+                0 18px 40px -12px rgba(0, 0, 0, 0.14);
+            color: hsla(0, 0%, 7%, 0.78);
+            pointer-events: auto;
+        }
+
+        .en-glass::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            border-radius: inherit;
+            pointer-events: none;
+            box-shadow:
+                inset 0 1px 1px hsla(0, 0%, 100%, 0.9),
+                inset 0 6px 10px -6px hsla(0, 0%, 100%, 0.8),
+                inset 0 -8px 12px -10px rgba(0, 0, 0, 0.07);
+        }
+
+        @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+            .en-glass {
+                background: #f6f6f4;
+            }
+        }
+
+        .en-island {
+            overflow: hidden;
+            border-radius: calc(var(--en-h) / 2);
+            white-space: nowrap;
+            transition: background-color 0.25s ease, box-shadow 0.3s ease;
+        }
+
+        .en-island[data-open] {
+            background: hsla(60, 20%, 99%, 0.92);
+        }
+
+        @media (hover: hover) {
+            .en-island:not([data-open]):hover {
+                background-color: hsla(0, 0%, 100%, 0.92);
+            }
+        }
+
+        .en-island-view {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.42s var(--glide);
+        }
+
+        .en-island[data-open] .en-island-view {
+            grid-template-rows: 1fr;
+        }
+
+        .en-island-rows {
+            position: relative;
+            min-height: 0;
+            overflow: hidden;
+            padding: 0 0.375rem;
+            transition: padding 0.42s var(--glide);
+        }
+
+        .en-island[data-open] .en-island-rows {
+            padding: 0.375rem 0.375rem 0;
+        }
+
+        .en-island ol {
+            position: relative;
+        }
+
+        .en-island-mark {
+            position: absolute;
+            top: 0;
+            left: 0.375rem;
+            right: 0.375rem;
+            border-radius: calc(var(--en-h) / 2 - 0.375rem);
+            background: rgba(0, 0, 0, 0.055);
+            opacity: 0;
+            pointer-events: none;
+            will-change: transform;
+            transition: opacity 0.13s ease-out, transform 0.18s var(--glide), height 0.18s var(--glide);
+        }
+
+        .en-island-mark[data-on] {
+            opacity: 1;
+            transition-duration: 70ms, 0.18s, 0.18s;
+        }
+
+        .en-island li a {
+            position: relative;
+            z-index: 1;
+            display: block;
+            padding: 0.25rem 0.625rem;
+            border-radius: calc(var(--en-h) / 2 - 0.375rem);
+            color: var(--dim);
+            font-weight: 460;
+            transition: color 0.13s ease-out;
+        }
+
+        .en-island li a[data-now],
+        .en-island li a:hover {
+            color: var(--ink);
+        }
+
+        .en-island-toggle {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            height: var(--en-h);
+            padding: 0 0.875rem 0 0.625rem;
+            gap: 0.5rem;
+            text-align: left;
+            cursor: pointer;
+            border-radius: calc(var(--en-h) / 2);
+            color: inherit;
+        }
+
+        .en-island-toggle:focus-visible {
+            outline: 2px solid #1668ff;
+            outline-offset: -2px;
+        }
+
+        .en-ring {
+            display: block;
+            flex: none;
+            width: 16px;
+            height: 16px;
+            transform: rotate(-90deg);
+        }
+
+        .en-ring circle {
+            fill: none;
+            stroke: rgba(0, 0, 0, 0.14);
+            stroke-width: 2;
+        }
+
+        .en-ring circle+circle {
+            stroke: var(--ink);
+            stroke-linecap: round;
+            stroke-dasharray: 37.7px;
+            stroke-dashoffset: calc(37.7px * (1 - var(--en-read, 0)));
+            transition: stroke-dashoffset 0.16s ease-out;
+        }
+
+        .en-roll {
+            display: inline-block;
+            color: hsla(0, 0%, 7%, 0.85);
+            font-weight: 500;
+            line-height: 1;
+        }
+
+        .en-back {
+            color: rgba(0, 0, 0, 0.72);
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: var(--en-h);
+            height: var(--en-h);
+            border-radius: 50%;
+            transition: opacity 0.3s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--glide);
+        }
+
+        .en-back svg {
+            display: block;
+            position: relative;
+            z-index: 3;
+            width: 14px;
+            height: 14px;
+        }
+
+        @media (hover: hover) {
+            .en-back:hover {
+                color: var(--ink);
+                background-color: hsla(0, 0%, 100%, 0.92);
+            }
+        }
+
+        .en-back:active {
+            transform: scale(0.94);
+        }
+
+        /* Editorial column */
+        .article {
+            max-width: 70ch;
+        }
+
+        .article>* {
+            animation: staggerIn 0.5s ease both;
+        }
+
+        .article> :nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .article> :nth-child(2) {
+            animation-delay: 0.04s;
+        }
+
+        .article> :nth-child(3) {
+            animation-delay: 0.08s;
+        }
+
+        .article> :nth-child(4) {
+            animation-delay: 0.12s;
+        }
+
+        .article> :nth-child(5) {
+            animation-delay: 0.16s;
+        }
+
+        .article> :nth-child(6) {
+            animation-delay: 0.2s;
+        }
+
+        .article> :nth-child(n+7) {
+            animation-delay: 0.24s;
+        }
+
+        .article>footer {
+            animation-delay: 0.3s;
+        }
+
+        .article [data-heading="true"].target {
+            position: relative;
+        }
+
+        .article [data-heading="true"].target::after {
+            animation: fadeInOut 4.5s ease both;
+            content: "";
+            position: absolute;
+            inset: 2.75rem -1rem 0.25rem;
+            mix-blend-mode: multiply;
+            background: #ffa;
+            border-radius: 0.5rem;
+            pointer-events: none;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: var(--heading-color);
+            -webkit-text-stroke: 0.001px transparent;
+            position: relative;
+            display: flex;
+            font-weight: 500;
+        }
+
+        .article>header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            padding: 0 0 0.5rem;
+        }
+
+        .article>header h1 {
+            color: #111;
+            font-family: var(--font-sig);
+            font-weight: 400;
+            font-size: 1.5rem;
+            line-height: 1.95rem;
+            font-feature-settings: "calt" 1, "liga" 1, "kern" 1;
+        }
+
+        .article>header time {
+            color: rgba(0, 0, 0, 0.4);
+            font-weight: 460;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+            letter-spacing: -0.00563rem;
+        }
+
+        .article>p {
+            padding-top: 1rem;
+        }
+
+        .article p,
+        .article li,
+        .article dl {
+            font-size: 0.875rem;
+            font-weight: 460;
+            line-height: 1.25rem;
+            letter-spacing: -0.00563rem;
+            color: var(--ink);
+        }
+
+        .article p strong {
+            font-weight: 500;
+        }
+
+        .article sup {
+            display: inline-block;
+            padding: 0 0 0 0.2em;
+            color: hsla(0, 0%, 7%, 0.5);
+            font-size: 0.6em;
+            font-weight: 460;
+            line-height: 1;
+        }
+
+        .article sup a::before {
+            display: none;
+        }
+
+        .article sup a:hover {
+            color: #000;
+        }
+
+        .basic-link {
+            position: relative;
+            display: inline;
+            color: inherit;
+            font-weight: inherit;
+            line-height: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .basic-link::before {
+            pointer-events: none;
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            border-radius: 2px;
+            background: #d9d9d9;
+            opacity: 1;
+            transition: inherit;
+        }
+
+        .basic-link:hover::before {
+            background: #666;
+        }
+
+        .basic-link:focus-visible {
+            border-radius: 2px;
+            padding: 0 2px;
+            margin: 0 -2px;
+            transition: none;
+            outline: 2px solid var(--focus-color);
+        }
+
+        .section-divider {
+            display: block;
+            position: relative;
+            padding: 4rem 0 1.5rem;
+            width: 100%;
+        }
+
+        .section-divider .hr-line {
+            height: 1px;
+            background: #f2f2f2;
+        }
+
+        .section-divider .hr-heading {
+            position: absolute;
+            width: 100%;
+            transform: translateY(-50%);
+        }
+
+        .section-divider .hr-heading span {
+            transform: translateY(-15%);
+            display: inline-block;
+            padding: 0 0.5rem 0 0;
+            background: var(--body-bg);
+            color: hsla(0, 0%, 7%, 0.4);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            line-height: 1;
+            letter-spacing: 0.00063rem;
+        }
+
+        .section-divider .hr-heading span h2 {
+            all: inherit;
+            padding: 0;
+            transform: none;
+            display: inline;
+        }
+
+        p code,
+        li code {
+            font-family: var(--font-code);
+            position: relative;
+            display: inline-block;
+            font-size: 0.86em;
+            line-height: 1;
+            color: rgba(0, 0, 0, 0.75);
+            padding: 0.12rem 0.28rem;
+            isolation: isolate;
+        }
+
+        p code::before,
+        li code::before {
+            pointer-events: none;
+            content: "";
+            position: absolute;
+            z-index: -1;
+            transform: translateY(-0.5px);
+            inset: -0.06em 0;
+            border-radius: 0.25rem;
+            background: rgba(0, 0, 0, 0.045);
+        }
+
+        .frame {
+            margin: 1rem 0 0.5rem;
+            padding: 1.5rem;
+            border-radius: var(--frame-radius);
+            background: var(--frame-fill);
+        }
+
+        figcaption[data-frame-note] {
+            padding-top: var(--frame-note-gap);
+            font-size: 0.75rem;
+            font-weight: 460;
+            line-height: 1.5;
+            color: rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        /* Hero Specimen */
+        .specimen-frame {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.25rem;
+            padding: 4rem 1.5rem;
+            min-height: 220px;
+            background: #1b3478 url("assets/blue-paper.svg") center / cover no-repeat;
+        }
+
+        .hero-sig-wrap {
+            container-type: inline-size;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 6.75rem;
+            padding: 0.25rem 0;
+        }
+
+        .hero-sig {
+            font-family: var(--font-sig);
+            font-size: clamp(2.4rem, 18.5cqi, 5.25rem);
+            font-weight: 400;
+            line-height: 1.4;
+            color: #F4F1E8;
+            text-align: center;
+            white-space: nowrap;
+            user-select: text;
+            font-feature-settings: "calt" 1, "liga" 1, "kern" 1;
+        }
+
+        .hero-sig::selection {
+            color: #1b3478;
+            background: rgba(244, 241, 232, 0.9);
+        }
+
+        /* Pills / tabs matching inspo */
+        .pill-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .fd-tab {
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 1;
+            color: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.045);
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.15s ease, color 0.15s ease, transform 0.15s var(--glide);
+        }
+
+        .fd-tab:hover {
+            background: rgba(0, 0, 0, 0.08);
+            color: rgba(0, 0, 0, 0.8);
+        }
+
+        .fd-tab:active {
+            transform: scale(0.95);
+        }
+
+        .fd-tab[aria-pressed="true"] {
+            background: var(--ink);
+            color: #fff;
+            animation: activeIn 0.24s var(--glide);
+        }
+
+        /* Interactive Tester */
+        .tester-frame {
+            display: flex;
+            flex-direction: column;
+            gap: 1.125rem;
+            padding: 1.25rem;
+        }
+
+        .tester-input {
+            width: 100%;
+            min-height: 148px;
+            padding: 0.75rem 0.22em 0.5rem;
+            background: transparent;
+            color: var(--ink);
+            font-family: var(--font-sig);
+            font-size: 56px;
+            font-weight: 400;
+            line-height: 1.45;
+            resize: none;
+            overflow: hidden;
+            outline: none;
+            font-feature-settings: "calt" 1, "liga" 1, "kern" 1;
+        }
+
+        .tester-input::placeholder {
+            color: rgba(0, 0, 0, 0.22);
+        }
+
+        .mini-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 0.875rem;
+            padding-top: 0.875rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.055);
+        }
+
+        .mini-sliders {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0.75rem 1.25rem;
+        }
+
+        @media (min-width: 480px) {
+            .mini-sliders {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .control-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.375rem;
+        }
+
+        .control-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .control-label {
+            font-size: 0.8125rem;
+            font-weight: 460;
+            line-height: 1.15rem;
+            letter-spacing: -0.00563rem;
+            color: rgba(0, 0, 0, 0.5);
+        }
+
+        .control-val {
+            font-family: var(--font-code);
+            font-size: 0.75rem;
+            color: var(--ink);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 20px;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 2px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.14);
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            margin-top: -5px;
+            border-radius: 999px;
+            background: var(--ink);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+            transition: transform 0.18s var(--glide);
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.18);
+        }
+
+        input[type="range"]:active::-webkit-slider-thumb {
+            transform: scale(0.95);
+        }
+
+        input[type="range"]::-moz-range-track {
+            height: 2px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.14);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 12px;
+            height: 12px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--ink);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+        }
+
+        input[type="range"]:focus-visible {
+            outline: 2px solid var(--focus-color);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        .preset-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.375rem 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.055);
+        }
+
+        .preset-link {
+            font-size: 0.75rem;
+            font-weight: 460;
+            color: rgba(0, 0, 0, 0.42);
+            transition: color 0.15s ease;
+        }
+
+        .preset-link:hover {
+            color: var(--ink);
+        }
+
+        /* In use - full-card textured paper UIs */
+        .mock-stage {
+            --paper-bg: #f6f3ec;
+            --paper-grain: 0.72;
+            --paper-edge: rgba(64, 48, 28, 0.08);
+            --paper-vignette: rgba(120, 96, 62, 0.05);
+            --mock-ink: #18181b;
+            display: flex;
+            flex-direction: column;
+            gap: 0.875rem;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .mock-stage[data-paper="warm"] {
+            --paper-bg: #eee6d6;
+            --paper-grain: 0.88;
+            --paper-edge: rgba(74, 52, 24, 0.11);
+            --paper-vignette: rgba(120, 86, 44, 0.08);
+        }
+
+        .mock-stage[data-paper="white"] {
+            --paper-bg: #fafaf8;
+            --paper-grain: 0.48;
+            --paper-edge: rgba(0, 0, 0, 0.075);
+            --paper-vignette: rgba(0, 0, 0, 0.02);
+        }
+
+        .mock-stage[data-ink="blue"] {
+            --mock-ink: #1d3c78;
+        }
+
+        .mock-stage[data-ink="graphite"] {
+            --mock-ink: #4a4b47;
+        }
+
+        .paper-sheet {
+            position: relative;
+            margin: 0;
+            background-color: var(--paper-bg);
+            border-radius: var(--frame-radius);
+            overflow: hidden;
+            isolation: isolate;
+            transition: background-color 0.24s ease;
+        }
+
+        .paper-sheet::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: var(--paper-grain);
+            mix-blend-mode: multiply;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23fffef9' surfaceScale='1.6' result='l'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)'/%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035 0.09' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23f)' opacity='0.09'/%3E%3C/svg%3E");
+            background-size: 220px 220px, 320px 320px;
+            transition: opacity 0.24s ease;
+        }
+
+        .paper-sheet::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            border-radius: inherit;
+            background: radial-gradient(ellipse at 50% 42%, transparent 48%, var(--paper-vignette) 100%);
+        }
+
+        svg.sq-stroke {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .paper-sheet>*:not(svg.sq-stroke) {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Mock 1: Letter */
+        .mock-letter {
+            padding: 2.35rem 2.25rem 2.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        @media (max-width: 520px) {
+            .mock-letter {
+                padding: 1.65rem 1.35rem 1.5rem;
+            }
+        }
+
+        .mock-meta {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.75rem;
+            font-size: 0.6875rem;
+            font-weight: 460;
+            letter-spacing: 0.01em;
+            color: rgba(0, 0, 0, 0.38);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .mock-letter-rule {
+            height: 1px;
+            background: rgba(0, 0, 0, 0.075);
+        }
+
+        .mock-letter-body {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            font-size: 0.8125rem;
+            font-weight: 460;
+            line-height: 1.6;
+            letter-spacing: -0.004rem;
+            color: rgba(17, 17, 17, 0.84);
+        }
+
+        .mock-signoff {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            padding-top: 0.35rem;
+        }
+
+        .mock-signoff-lead {
+            font-size: 0.8125rem;
+            color: rgba(17, 17, 17, 0.62);
+        }
+
+        .mock-sig-ink {
+            font-family: var(--font-sig);
+            font-weight: 400;
+            color: var(--mock-ink);
+            font-feature-settings: "calt" 1, "liga" 1, "kern" 1;
+            transition: color 0.2s ease;
+        }
+
+        .mock-letter-sig {
+            font-size: clamp(2.1rem, 8vw, 2.75rem);
+            line-height: 1.35;
+            padding-top: 0.1rem;
+        }
+
+        .mock-letter-name {
+            font-size: 0.6875rem;
+            color: rgba(0, 0, 0, 0.4);
+            letter-spacing: 0.01em;
+        }
+
+        /* Mock 2: Document signature line */
+        .mock-sign {
+            padding: 1.75rem 2.25rem 1.6rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        @media (max-width: 520px) {
+            .mock-sign {
+                padding: 1.45rem 1.35rem 1.35rem;
+            }
+        }
+
+        .mock-sign-well {
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            gap: 0.5rem;
+            padding: 1.5rem 0 0.22rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+        }
+
+        .mock-sign-x {
+            font-family: var(--font-primary);
+            font-size: 0.8125rem;
+            font-weight: 400;
+            color: rgba(0, 0, 0, 0.3);
+            line-height: 1;
+            padding-bottom: 0.5rem;
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        .mock-sign-input {
+            width: 100%;
+            background: transparent;
+            font-family: var(--font-sig);
+            font-size: clamp(2.25rem, 8.5vw, 3.05rem);
+            font-weight: 400;
+            line-height: 1.2;
+            color: var(--mock-ink);
+            font-feature-settings: "calt" 1, "liga" 1, "kern" 1;
+            padding: 0 0.2em 0.1rem;
+            outline: none;
+            transition: color 0.2s ease;
+        }
+
+        .mock-sign-input::placeholder {
+            color: rgba(0, 0, 0, 0.2);
+        }
+
+        .mock-sign-foot {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.6875rem;
+            color: rgba(0, 0, 0, 0.4);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Mock 3: Stationery note card */
+        .mock-card {
+            padding: 3.1rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-align: center;
+        }
+
+        .mock-card-sig {
+            font-size: clamp(2.65rem, 9.8vw, 3.85rem);
+            line-height: 1.35;
+        }
+
+        .mock-card-label {
+            font-size: 0.6875rem;
+            font-weight: 460;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: rgba(0, 0, 0, 0.36);
+        }
+
+        /* Mock controls */
+        .mock-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.625rem 1rem;
+            padding: 0.25rem 0.15rem 0;
+        }
+
+        .mock-control-group {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .mock-control-label {
+            font-size: 0.75rem;
+            font-weight: 460;
+            color: rgba(0, 0, 0, 0.4);
+            margin-right: 0.15rem;
+        }
+
+        .ink-swatch {
+            position: relative;
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            background: var(--swatch, #18181b);
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+            transition: transform 0.16s var(--glide), box-shadow 0.16s ease;
+        }
+
+        .ink-swatch:hover {
+            transform: scale(1.1);
+        }
+
+        .ink-swatch[aria-pressed="true"] {
+            box-shadow:
+                0 0 0 2px var(--body-bg),
+                0 0 0 3.5px var(--ink),
+                inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Features comparison list */
+        .features-frame {
+            padding: 0.5rem 1.25rem;
+        }
+
+        .feat-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.055);
+        }
+
+        .feat-row:last-child {
+            border-bottom: none;
+        }
+
+        .feat-meta {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .feat-name {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .feat-tag {
+            font-family: var(--font-code);
+            font-size: 0.6875rem;
+            color: rgba(0, 0, 0, 0.4);
+        }
+
+        .feat-sample {
+            font-family: var(--font-sig);
+            font-size: 2.35rem;
+            font-weight: 400;
+            line-height: 1.45;
+            color: var(--ink);
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 480px) {
+            .feat-sample {
+                font-size: 1.9rem;
+            }
+        }
+
+        /* Waterfall */
+        .waterfall-frame {
+            padding: 0.5rem 1.25rem;
+        }
+
+        .wf-row {
+            display: grid;
+            grid-template-columns: 3rem 1fr;
+            align-items: baseline;
+            gap: 0.75rem;
+            padding: 0.875rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.055);
+        }
+
+        .wf-row:last-child {
+            border-bottom: none;
+        }
+
+        .wf-size {
+            font-family: var(--font-code);
+            font-size: 0.75rem;
+            color: rgba(0, 0, 0, 0.38);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .wf-text {
+            font-family: var(--font-sig);
+            font-weight: 400;
+            line-height: 1.4;
+            color: var(--ink);
+            font-feature-settings: "calt" 1, "liga" 1, "kern" 1;
+            overflow-wrap: anywhere;
+        }
+
+        .wf-display {
+            font-size: clamp(1.75rem, 10vw, 3.875rem);
+            white-space: nowrap;
+        }
+
+        /* Glyphs */
+        .glyphs-frame {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1.25rem;
+        }
+
+        .glyphs-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.625rem;
+        }
+
+        .glyph-readout {
+            font-family: var(--font-code);
+            font-size: 0.75rem;
+            color: rgba(0, 0, 0, 0.45);
+            font-variant-numeric: tabular-nums;
+            min-height: 1rem;
+        }
+
+        .glyph-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(2.85rem, 1fr));
+            gap: 4px;
+        }
+
+        .glyph-cell {
+            position: relative;
+            height: 3.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: 10px;
+            font-family: var(--font-sig);
+            font-size: 1.65rem;
+            line-height: 1;
+            color: var(--ink);
+            font-feature-settings: "calt" 0, "liga" 0, "kern" 0;
+            cursor: pointer;
+            transition: background 0.14s ease, transform 0.14s var(--glide);
+        }
+
+        .glyph-cell:hover {
+            background: #ffffff;
+        }
+
+        .glyph-cell:active {
+            transform: scale(0.92);
+        }
+
+        .glyph-cell[data-copied="true"] {
+            background: var(--ink);
+            color: #fdfdfc;
+        }
+
+        /* Specs definition list matching inspo */
+        dl[data-variant="secondary"] {
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-gap: 0.75rem 0.25rem;
+            padding: 1.25rem 0 0.25rem;
+        }
+
+        dl[data-variant="secondary"] dt {
+            color: #111;
+            font-size: 0.875rem;
+            font-weight: 460;
+            line-height: 1.25rem;
+            letter-spacing: -0.00563rem;
+            width: fit-content;
+            background-color: var(--body-bg);
+            padding-right: 0.5rem;
+        }
+
+        dl[data-variant="secondary"] dt::before {
+            z-index: -1;
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            transform: translateY(1.25em);
+            border-bottom: 1px solid #f2f2f2;
+        }
+
+        dl[data-variant="secondary"] dd {
+            margin-left: auto;
+            padding-left: 0.5rem;
+            background-color: var(--body-bg);
+            text-align: right;
+            width: fit-content;
+            color: rgba(0, 0, 0, 0.4);
+            font-family: var(--font-code);
+            font-size: 0.8125rem;
+            font-weight: 400;
+            line-height: 1.25rem;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        /* Code block matching inspo */
+        .code-container {
+            position: relative;
+            margin-top: 1.25rem;
+        }
+
+        .code-container pre {
+            --num: 1ch;
+            --gap: 0.75rem;
+            --in: 1rem;
+            margin: 0;
+            display: block;
+            overflow-x: auto;
+            white-space: pre;
+            border-radius: var(--frame-radius);
+            background: var(--frame-fill);
+            color: #2b2b2b;
+            font-family: var(--font-code);
+            font-size: 0.8125rem;
+            font-feature-settings: none, "tnum";
+            font-variant-ligatures: none;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .code-container pre::before {
+            content: "CSS";
+            display: block;
+            height: 2rem;
+            padding: 0 var(--in) 0 calc(var(--in) + 0.9375rem + 0.45rem);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            background: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20128%20128%22%20width=%2224%22%20height=%2224%22%3E%3Cpath%20fill=%22%23639%22%20d=%22M0%200h107.52C118.831%200%20128%209.168%20128%2020.48v87.04c0%2011.312-9.168%2020.48-20.48%2020.48H20.48C9.169%20128%200%20118.832%200%20107.52Z%22/%3E%3Cpath%20fill=%22%23fff%22%20d=%22M45.836%20117.762c-8.219-.008-13.293-4.64-13.195-13.16V83.05q0-6.481%203.793-9.852c4.543-4.379%2015.082-4.644%2019.53.067%202.743%202.417%203.778%207.355%203.532%2011.964H50.06c.074-1.808-.024-4.554-1.09-5.586-1.383-1.87-5.035-1.652-6.004.297-.594%201.059-.89%202.621-.89%204.696v18.71q0%205.884%204.09%205.95%201.914-.001%202.905-1.39c.918-1.099%201.063-3.528.989-5.29h9.437c.645%208.969-4.652%2015.254-13.66%2015.144Zm29.957%200c-9.11.125-13.184-6.36-12.934-15.145h8.91c-.25%203.832%201.067%207.32%204.223%207.078q2.11%200%202.969-1.324c1.086-1.613%201.293-6.265-.266-8.066-1.085-1.735-4.996-3.266-7.058-4.297q-4.423-2.115-6.367-5.027c-2.93-4.305-2.657-13.754%201.449-17.586%203.992-4.727%2014.414-4.942%2018.41-.098%202.465%202.496%203.54%207.41%203.332%2011.934h-8.578c.074-1.86-.102-4.86-.824-5.95q-.762-1.39-2.871-1.39-3.762.001-3.762%204.496c.027%203.18%201.27%204.488%204.16%205.816%203.742%201.453%208.5%203.938%2010.227%206.942%205.144%209.16%201.613%2023.148-11.02%2022.613Zm28.77%200c-9.11.125-13.184-6.36-12.934-15.145h8.91c-.25%203.832%201.066%207.32%204.223%207.078q2.108%200%202.969-1.324c1.085-1.613%201.289-6.265-.266-8.066-1.086-1.735-4.996-3.266-7.059-4.297q-4.423-2.115-6.367-5.027c-2.93-4.305-2.656-13.754%201.45-17.586%203.992-4.727%2014.413-4.942%2018.41-.098%202.464%202.496%203.539%207.41%203.332%2011.934h-8.579c.07-1.86-.101-4.86-.824-5.95q-.762-1.39-2.87-1.39-3.763.001-3.763%204.496c.028%203.18%201.27%204.488%204.16%205.816%203.743%201.453%208.5%203.938%2010.227%206.942%205.145%209.16%201.614%2023.148-11.02%2022.613Z%22/%3E%3C/svg%3E") no-repeat var(--in) center / 0.9375rem 0.9375rem;
+            color: rgba(0, 0, 0, 0.4);
+            font-family: var(--font-primary);
+            font-size: 0.75rem;
+            font-weight: 460;
+            line-height: 2rem;
+            letter-spacing: -0.005rem;
+        }
+
+        .code-container pre code {
+            display: grid;
+            padding: 0.875rem var(--in);
+            counter-reset: line;
+            font-family: var(--font-code);
+            font-size: 0.8125rem;
+            font-weight: 400;
+            line-height: 1.55;
+            background: none;
+        }
+
+        .code-container pre code>[data-line] {
+            display: block;
+            padding-left: calc(var(--num) + var(--gap) * 2 + 1px);
+            position: relative;
+        }
+
+        .code-container pre code>[data-line]::before {
+            counter-increment: line;
+            content: counter(line);
+            display: inline-block;
+            width: var(--num);
+            margin-left: calc((var(--num) + var(--gap) * 2 + 1px) * -1);
+            margin-right: calc(var(--gap) * 2 + 1px);
+            text-align: right;
+            color: rgba(0, 0, 0, 0.28);
+            font-size: inherit;
+            font-weight: 400;
+            line-height: normal;
+        }
+
+        .tok-k {
+            color: #7b53c9;
+        }
+
+        .tok-s {
+            color: #2a7f52;
+        }
+
+        .tok-p {
+            color: #2866c2;
+        }
+
+        .tok-n {
+            color: #a8601c;
+        }
+
+        .tok-v {
+            color: #18797f;
+        }
+
+        .copy-button {
+            position: absolute;
+            top: 0;
+            right: 0.375rem;
+            width: 2rem;
+            height: 2rem;
+            padding: 0.375rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(0, 0, 0, 0.4);
+            transition: color 0.15s ease;
+        }
+
+        .copy-button:hover {
+            color: rgba(0, 0, 0, 0.65);
+        }
+
+        .copy-button svg {
+            width: 20px;
+            height: 20px;
+            max-width: none;
+            overflow: visible;
+        }
+
+        .copy-button[data-copied="true"] {
+            color: rgba(0, 0, 0, 0.7);
+        }
+
+        /* Callout download links matching inspo */
+        .callout-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .callout-link {
+            display: block;
+            border-radius: 14px;
+        }
+
+        .callout-link:focus-visible {
+            outline: 2px solid var(--ink);
+            outline-offset: 2px;
+        }
+
+        .callout-inner {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            border-radius: 14px;
+            font-size: 0.875rem;
+            font-weight: 460;
+            line-height: 1.25rem;
+            letter-spacing: -0.00563rem;
+            background: rgba(0, 0, 0, 0.04);
+            color: #111;
+            transition: background-color 0.13s ease-out;
+        }
+
+        .callout-inner p {
+            padding: 0;
+        }
+
+        .callout-inner p span {
+            padding-left: 0.5rem;
+            color: rgba(0, 0, 0, 0.4);
+        }
+
+        @media (max-width: 520px) {
+            .callout-inner p span {
+                display: block;
+                padding-left: 0;
+            }
+        }
+
+        .callout-arrow {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            margin-left: auto;
+            color: rgba(0, 0, 0, 0.42);
+            transition: transform 0.18s var(--soft), color 0.13s ease-out;
+        }
+
+        .callout-arrow svg {
+            width: 16px;
+            height: 16px;
+            overflow: visible;
+        }
+
+        .callout-arrow .dl-icon,
+        .callout-arrow .dl-arc,
+        .callout-arrow .dl-check {
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: opacity 0.2s ease, transform 0.24s var(--glide), stroke-dashoffset 0.28s var(--glide);
+        }
+
+        .callout-arrow .dl-arc {
+            opacity: 0;
+            transform: scale(0.7);
+        }
+
+        .callout-arrow .dl-check {
+            opacity: 0;
+            stroke-dasharray: 1;
+            stroke-dashoffset: 1;
+        }
+
+        @keyframes dlSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .callout-link[data-dl="loading"] .callout-arrow,
+        .callout-link[data-dl="done"] .callout-arrow {
+            color: var(--ink);
+            transform: none;
+        }
+
+        .callout-link[data-dl="loading"] .dl-icon,
+        .callout-link[data-dl="done"] .dl-icon {
+            opacity: 0;
+            transform: scale(0.55) translateY(2px);
+        }
+
+        .callout-link[data-dl="loading"] .dl-arc {
+            opacity: 1;
+            transform: scale(1);
+            animation: dlSpin 0.68s linear infinite;
+        }
+
+        .callout-link[data-dl="done"] .dl-arc {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        .callout-link[data-dl="done"] .dl-check {
+            opacity: 1;
+            stroke-dashoffset: 0;
+        }
+
+        @media (hover: hover) {
+            .callout-link:hover .callout-inner {
+                background: rgba(0, 0, 0, 0.068);
+            }
+
+            .callout-link:not([data-dl]):hover .callout-arrow {
+                color: var(--ink);
+                transform: translateY(1.5px);
+            }
+        }
+
+        /* Footer & Footnotes */
+        .article>footer {
+            display: flex;
+            flex-direction: column;
+            gap: 0.875rem;
+            padding: 3rem 0 0;
+        }
+
+        .article>footer h2,
+        .article>footer p {
+            color: rgba(0, 0, 0, 0.4);
+            font-size: 0.75rem;
+            font-weight: 460;
+            letter-spacing: 0.00063rem;
+            line-height: 1.35;
+        }
+
+        .article>footer h2 {
+            font-weight: 500;
+        }
+
+        .footnotes {
+            padding: 2.5rem 0 2rem;
+        }
+
+        .footnotes::before {
+            content: "";
+            display: block;
+            width: 3.125rem;
+            height: 1px;
+            background: #ededed;
+        }
+
+        .footnotes ol {
+            list-style: none;
+            display: block;
+            position: relative;
+            padding: 2.5rem 0 0 0.25rem;
+        }
+
+        .footnotes ol li {
+            position: relative;
+            counter-increment: list;
+            color: rgba(0, 0, 0, 0.4);
+            font-size: 0.75rem;
+            font-weight: 460;
+            letter-spacing: 0.00063rem;
+            line-height: 1.35;
+            padding: 0 0 0.5625rem 0.25rem;
+        }
+
+        .footnotes ol li::before {
+            position: absolute;
+            right: 100%;
+            top: 0;
+            content: counter(list);
+            font-size: 0.5rem;
+            font-weight: 460;
+        }
+
+        .footnotes ol li p {
+            font-size: inherit;
+            font-weight: inherit;
+            letter-spacing: inherit;
+            line-height: inherit;
+            color: inherit;
+            padding: 0;
+        }
+
+        .footnotes .data-footnote-backref {
+            padding-left: 0.35em;
+            color: rgba(0, 0, 0, 0.35);
+            transition: color 0.15s ease;
+        }
+
+        .footnotes .data-footnote-backref:hover {
+            color: var(--ink);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .article>*,
+            .toc-rail,
+            .en-float,
+            .en-island,
+            .en-island-view,
+            .en-island-mark,
+            .fd-tab,
+            .glyph-cell,
+            .callout-arrow {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="site-frame">
+        <div class="page-shell">
+            <nav class="toc-rail" id="tocRail" aria-label="Contents">
+                <ol>
+                    <li><a href="#specimen">Specimen</a></li>
+                    <li><a href="#tester">Tester</a></li>
+                    <li><a href="#in-use">In use</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#waterfall">Waterfall</a></li>
+                    <li><a href="#glyphs">Glyphs</a></li>
+                    <li><a href="#specs">Specs</a></li>
+                    <li><a href="#usage">Usage</a></li>
+                    <li><a href="#download">Download</a></li>
+                </ol>
+            </nav>
+
+            <main id="main-content">
+                <article class="article">
+                    <header>
+                        <h1 id="sig">sig</h1>
+                        <time>Monoline signature script &middot; Regular 400 &middot; SIL OFL 1.1</time>
+                    </header>
+
+                    <p>Sig is an original, monoline, connected signature script drawn from centerline paths with round
+                        caps and joins. Every lowercase letter connects along the same baseline, with tall narrow
+                        ascender loops and relaxed arches.</p>
+
+                    <p>OpenType contextual alternates (<code>calt</code>), ligatures (<code>liga</code>), and kerning
+                        (<code>kern</code>) run on by default across modern browsers, Figma, Word, and Pages so joins
+                        shape automatically as you type.<sup><a class="basic-link" id="fnref-1" href="#fn-1">1</a></sup>
+                    </p>
+
+                    <p>Type directly in the tester below, preview it on paper, or <a class="basic-link"
+                            href="#download">download the font files</a> for web and desktop use.</p>
+
+                    <!-- Specimen -->
+                    <div data-heading="true" class="section-divider" id="specimen">
+                        <div class="hr-line"></div>
+                        <div class="hr-heading"><span>
+                                <h2>Specimen</h2>
+                            </span></div>
+                    </div>
+
+                    <section class="frame specimen-frame" aria-label="Sig font specimen">
+                        <div class="hero-sig-wrap">
+                            <div class="hero-sig" id="heroSig">sincerely</div>
+                        </div>
+                    </section>
+
+                    <!-- Tester -->
+                    <div data-heading="true" class="section-divider" id="tester">
+                        <div class="hr-line"></div>
+                        <div class="hr-heading"><span>
+                                <h2>Tester</h2>
+                            </span></div>
+                    </div>
+
+                    <p>Type any phrase to inspect live cursive shaping, high-waist connections, and optional OpenType
+                        features.</p>
+
+                    <section class="frame tester-frame" aria-label="Interactive type tester">
+                        <label class="sr-only" for="testerInput">Type sample text in Sig</label>
+                        <textarea class="tester-input" id="testerInput" spellcheck="false" rows="3"
+                            placeholder="Type something...">The quick brown fox jumps over the lazy dog.</textarea>
+
+                        <div class="mini-controls">
+                            <div class="mini-sliders">
+                                <div class="control-row">
+                                    <div class="control-head">
+                                        <label class="control-label" for="sizeRange">Size</label>
+                                        <span class="control-val" id="sizeOut">56px</span>
+                                    </div>
+                                    <input id="sizeRange" type="range" min="20" max="144" step="1" value="56">
+                                </div>
+
+                                <div class="control-row">
+                                    <div class="control-head">
+                                        <label class="control-label" for="lhRange">Leading</label>
+                                        <span class="control-val" id="lhOut">1.45</span>
+                                    </div>
+                                    <input id="lhRange" type="range" min="1.0" max="2.1" step="0.05" value="1.45">
+                                </div>
+                            </div>
+
+                            <div class="preset-row" aria-label="Sample phrases">
+                                <button class="preset-link js-preset" type="button"
+                                    data-text="Truly yours">Sign-off</button>
+                                <button class="preset-link js-preset" type="button"
+                                    data-text="Ch De Th To Ta Yo Va Wa">Capital joins</button>
+                                <button class="preset-link js-preset" type="button"
+                                    data-text="bobby voodoo love over brown">High-waist</button>
+                                <button class="preset-link js-preset" type="button"
+                                    data-text="off effort letter coffee better">Ligatures</button>
+                                <button class="preset-link js-preset" type="button"
+                                    data-text="minimum llama success">Doubles</button>
+                                <button class="preset-link js-preset" type="button"
+                                    data-text="HAMBURGEFONSTIV 0123456789">Caps &amp; digits</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- In use -->
+                    <div data-heading="true" class="section-divider" id="in-use">
+                        <div class="hr-line"></div>
+                        <div class="hr-heading"><span>
+                                <h2>In use</h2>
+                            </span></div>
+                    </div>
+
+                    <p>Sig on textured cotton paper, an editable document signature line, and a minimal note card. Click
+                        the signature line to try your own name.</p>
+
+                    <figure>
+                        <section class="mock-stage" id="mockStage" data-paper="cotton" data-ink="black"
+                            aria-label="Sig paper and UI mockups">
+                            <!-- 1. Letter on cotton paper -->
+                            <div class="frame paper-sheet mock-letter" data-border="rgba(64, 48, 28, 0.08)">
+                                <div class="mock-meta">
+                                    <span>Correspondence</span>
+                                    <span>28 Dec 2026</span>
+                                </div>
+                                <div class="mock-letter-rule"></div>
+                                <div class="mock-letter-body">
+                                    <p>Hello,</p>
+                                    <p>Thanks for taking a quiet look at this release. Every letter was built from a
+                                        single monoline path so notes, cards, and sign-offs connect naturally right as
+                                        you type.</p>
+                                    <div class="mock-signoff">
+                                        <span class="mock-signoff-lead">Warmly,</span>
+                                        <span class="mock-sig-ink mock-letter-sig">Donald Trump</span>
+                                        <span class="mock-letter-name">Donald Trump</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2. Document signature line -->
+                            <div class="frame paper-sheet mock-sign" data-border="rgba(64, 48, 28, 0.08)">
+                                <div class="mock-meta">
+                                    <span>Agreement &middot; Signature</span>
+                                    <span>Electronic copy</span>
+                                </div>
+                                <div class="mock-sign-well">
+                                    <span class="mock-sign-x" aria-hidden="true">&times;</span>
+                                    <label class="sr-only" for="mockSignInput">Sign your name</label>
+                                    <input class="mock-sign-input" id="mockSignInput" type="text"
+                                        value="Michael Jackson" placeholder="Sign here..." spellcheck="false"
+                                        autocomplete="off">
+                                </div>
+                                <div class="mock-sign-foot">
+                                    <span id="mockSignName">Michael Jackson</span>
+                                    <span>28 Dec 2026</span>
+                                </div>
+                            </div>
+
+                            <!-- 3. Stationery note card -->
+                            <div class="frame paper-sheet mock-card" data-border="rgba(64, 48, 28, 0.08)">
+                                <span class="mock-sig-ink mock-card-sig">With love</span>
+                                <span class="mock-card-label">Note &middot; No. 04</span>
+                            </div>
+
+                            <!-- Controls -->
+                            <div class="mock-controls">
+                                <div class="mock-control-group" role="group" aria-label="Ink color">
+                                    <span class="mock-control-label">Ink</span>
+                                    <button class="ink-swatch js-ink" type="button" data-ink="black"
+                                        style="--swatch:#18181b" aria-label="Black ink" aria-pressed="true"></button>
+                                    <button class="ink-swatch js-ink" type="button" data-ink="blue"
+                                        style="--swatch:#1d3c78" aria-label="Fountain blue ink"
+                                        aria-pressed="false"></button>
+                                    <button class="ink-swatch js-ink" type="button" data-ink="graphite"
+                                        style="--swatch:#4a4b47" aria-label="Graphite ink"
+                                        aria-pressed="false"></button>
+                                </div>
+
+                                <div class="mock-control-group" role="group" aria-label="Paper tone">
+                                    <span class="mock-control-label">Paper</span>
+                                    <button class="fd-tab js-paper" type="button" data-paper="cotton"
+                                        aria-pressed="true">Cotton</button>
+                                    <button class="fd-tab js-paper" type="button" data-paper="warm"
+                                        aria-pressed="false">Warm</button>
+                                    <button class="fd-tab js-paper" type="button" data-paper="white"
+                                        aria-pressed="false">White</button>
+                                </div>
+                            </div>
+                        </section>
+                        <figcaption data-frame-note="">Procedural cotton grain rendered in pure CSS with zero image
+                            assets.</figcaption>
+                    </figure>
+
+                    <!-- Features -->
+                    <div data-heading="true" class="section-divider" id="features">
+                        <div class="hr-line"></div>
+                        <div class="hr-heading"><span>
+                                <h2>Features</h2>
+                            </span></div>
+                    </div>
+
+                    <p>Default shaping turns raw outlines into a connected hand automatically. No feature toggles or
+                        extra configuration required.</p>
+
+                    <figure>
+                        <section class="frame features-frame" aria-label="OpenType default shaping">
+                            <div class="feat-row">
+                                <div class="feat-meta">
+                                    <span class="feat-name">Default auto-cursive</span>
+                                    <span class="feat-tag">calt + liga + kern</span>
+                                </div>
+                                <div class="feat-sample" style='font-feature-settings: "calt" 1, "liga" 1, "kern" 1;'>
+                                    bobby voodoo off effort</div>
+                            </div>
+
+                            <div class="feat-row">
+                                <div class="feat-meta">
+                                    <span class="feat-name">Raw base glyphs</span>
+                                    <span class="feat-tag">features off</span>
+                                </div>
+                                <div class="feat-sample" style='font-feature-settings: "calt" 0, "liga" 0, "kern" 0;'>
+                                    bobby voodoo off effort</div>
+                            </div>
+
+                            <div class="feat-row">
+                                <div class="feat-meta">
+                                    <span class="feat-name">Connected capitals</span>
+                                    <span class="feat-tag">calt</span>
+                                </div>
+                                <div class="feat-sample" style='font-feature-settings: "calt" 1, "liga" 1, "kern" 1;'>
+                                    Ch De Th To Ta Yo Va Wa</div>
+                            </div>
+
+                            <div class="feat-row">
+                                <div class="feat-meta">
+                                    <span class="feat-name">Flowing ligatures</span>
+                                    <span class="feat-tag">liga</span>
+                                </div>
+                                <div class="feat-sample" style='font-feature-settings: "calt" 1, "liga" 1, "kern" 1;'>
+                                    off effort letter coffee</div>
+                            </div>
+                        </section>
+                        <figcaption data-frame-note="">Doubled letters (<code>c d e g l m n p r s</code>) also swap to
+                            subtle alternate forms so repeated characters never look stamped.</figcaption>
+                    </figure>
+
+                    <!-- Waterfall -->
+                    <div data-heading="true" class="section-divider" id="waterfall">
+                        <div class="hr-line"></div>
+                        <div class="hr-heading"><span>
+                                <h2>Waterfall</h2>
+                            </span></div>
+                    </div>
+
+                    <section class="frame waterfall-frame" aria-label="Type size waterfall">
+                        <div class="wf-row">
+                            <span class="wf-size">16px</span>
+                            <span class="wf-text" style="font-size:16px">The quick brown fox jumps over the lazy
+                                dog.</span>
+                        </div>
+                        <div class="wf-row">
+                            <span class="wf-size">22px</span>
+                            <span class="wf-text" style="font-size:22px">The quick brown fox jumps over the lazy
+                                dog.</span>
+                        </div>
+                        <div class="wf-row">
+                            <span class="wf-size">32px</span>
+                            <span class="wf-text" style="font-size:32px">bobby voodoo &middot; off effort</span>
+                        </div>
+                        <div class="wf-row">
+                            <span class="wf-size">42px</span>
+                            <span class="wf-text" style="font-size:42px">Ch De Th &middot; minimum</span>
+                        </div>
+                        <div class="wf-row">
+                            <span class="wf-size">72px</span>
+                            <span class="wf-text wf-display"
+                                style="font-size:clamp(2.25rem, 12vw, 4.5rem)">sincerely</span>
+                        </div>
+                    </section>
+
+                    <!-- Glyphs -->
+                    <div data-heading="true" class="section-divider" id="glyphs">
+                        <div class="hr-line"></div>
+                        <div class="hr-heading"><span>
+                                <h2>Glyphs</h2>
+                            </span></div>
+                    </div>
+
+                    <p>Full printable ASCII plus curly quotes, en/em dashes, ellipsis, bullet, middle dot, and the
+                        <code>ff</code> ligature. Click any character to copy it.
+                    </p>
+
+                    <figure>
+                        <section class="frame glyphs-frame" aria-label="Character set">
+                            <div class="glyphs-top">
+                                <div class="pill-group" role="group" aria-label="Filter glyphs">
+                                    <button class="fd-tab js-glyph-filter" type="button" data-filter="all"
+                                        aria-pressed="true">All</button>
+                                    <button class="fd-tab js-glyph-filter" type="button" data-filter="upper"
+                                        aria-pressed="false">A&ndash;Z</button>
+                                    <button class="fd-tab js-glyph-filter" type="button" data-filter="lower"
+                                        aria-pressed="false">a&ndash;z</button>
+                                    <button class="fd-tab js-glyph-filter" type="button" data-filter="digits"
+                                        aria-pressed="false">0&ndash;9</button>
+                                    <button class="fd-tab js-glyph-filter" type="button" data-filter="punct"
+                                        aria-pressed="false">Symbols</button>
+                                </div>
+                                <span class="glyph-readout" id="glyphReadout">106 visible</span>
+                            </div>
+                            <div class="glyph-grid" id="glyphGrid"></div>
+                        </section>
+                        <figcaption data-frame-note="">108 Unicode mappings in total (including space
+                            <code>U+0020</code> and non-breaking space <code>U+00A0</code>).
+                        </figcaption>
+                    </figure>
+
+                    <!-- Specs -->
+                    <div data-heading="true" class="section-divider" id="specs">
+                        <div class="hr-line"></div>
+                        <div class="hr-heading"><span>
+                                <h2>Specs</h2>
+                            </span></div>
+                    </div>
+
+                    <dl data-variant="secondary">
+                        <dt>Family</dt>
+                        <dd>Sig</dd>
+                        <dt>Style &amp; weight</dt>
+                        <dd>Regular (400)</dd>
+                        <dt>Stroke width</dt>
+                        <dd>70 / 1000 UPM</dd>
+                        <dt>Join height</dt>
+                        <dd>y = -140 (high -230)</dd>
+                        <dt>Ascender / descender</dt>
+                        <dd>900 / -440</dd>
+                        <dt>x-height / cap height</dt>
+                        <dd>300 / 720</dd>
+                        <dt>Source glyphs</dt>
+                        <dd>359 (108 mapped)</dd>
+                        <dt>Kerning pairs</dt>
+                        <dd>1,488</dd>
+                        <dt>Formats</dt>
+                        <dd>OTF &middot; TTF &middot; WOFF2</dd>
+                        <dt>License</dt>
+                        <dd>SIL OFL 1.1</dd>
+                    </dl>
+
+                    <!-- Usage -->
+                    <div data-heading="true" class="section-divider" id="usage">
+                        <div class="hr-line"></div>
+                        <div class="hr-heading"><span>
+                                <h2>Usage</h2>
+                            </span></div>
+                    </div>
+
+                    <p>Load the 21 KB WOFF2 webfont with a TTF fallback. Keep <code>calt</code>, <code>liga</code>, and
+                        <code>kern</code> enabled so words join continuously.
+                    </p>
+
+                    <div class="code-container">
+                        <pre
+                            tabindex="0"><code id="codeBlock"><span data-line=""><span class="tok-k">@font-face</span> {</span><span data-line="">  <span class="tok-p">font-family</span>: <span class="tok-s">"Sig"</span>;</span><span data-line="">  <span class="tok-p">src</span>: <span class="tok-v">url</span>(<span class="tok-s">"fonts/Sig-Regular.woff2"</span>) <span class="tok-v">format</span>(<span class="tok-s">"woff2"</span>),</span><span data-line="">       <span class="tok-v">url</span>(<span class="tok-s">"fonts/Sig-Regular.ttf"</span>) <span class="tok-v">format</span>(<span class="tok-s">"truetype"</span>);</span><span data-line="">  <span class="tok-p">font-weight</span>: <span class="tok-n">400</span>;</span><span data-line="">  <span class="tok-p">font-style</span>: normal;</span><span data-line="">  <span class="tok-p">font-display</span>: swap;</span><span data-line="">}</span><span data-line=""></span><span data-line=""><span class="tok-k">.signature</span> {</span><span data-line="">  <span class="tok-p">font-family</span>: <span class="tok-s">"Sig"</span>, cursive;</span><span data-line="">  <span class="tok-p">font-feature-settings</span>: <span class="tok-s">"calt"</span> <span class="tok-n">1</span>, <span class="tok-s">"liga"</span> <span class="tok-n">1</span>, <span class="tok-s">"kern"</span> <span class="tok-n">1</span>;</span><span data-line="">}</span></code></pre>
+                        <button class="copy-button" id="copyBtn" type="button" aria-label="Copy CSS snippet"
+                            data-copied="false">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+                                <rect id="copyFront" x="4.75" y="8.75" width="10.5" height="10.5" rx="2"
+                                    stroke="currentColor" stroke-width="1.5"></rect>
+                                <g mask="url(#copy-rect-mask)">
+                                    <rect id="copyBack" x="8.75" y="4.75" width="10.5" height="10.5" rx="2"
+                                        stroke="currentColor" stroke-width="1.5"></rect>
+                                </g>
+                                <path id="copyCheck" d="M9.25 12.25L11 14.25L15 10" stroke="currentColor"
+                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0"
+                                    pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"></path>
+                                <mask id="copy-rect-mask" maskUnits="userSpaceOnUse">
+                                    <rect width="24" height="24" fill="#fff"></rect>
+                                    <rect id="copyMaskRect" x="4.75" y="8.75" width="10.5" height="10.5" rx="2"
+                                        fill="#000" stroke="#000" stroke-width="1.5"></rect>
+                                </mask>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Download -->
+                    <div data-heading="true" class="section-divider" id="download">
+                        <div class="hr-line"></div>
+                        <div class="hr-heading"><span>
+                                <h2>Download</h2>
+                            </span></div>
+                    </div>
+
+                    <p>Version 1.000 is free to use, embed, and modify under the SIL Open Font License 1.1.<sup><a
+                                class="basic-link" id="fnref-2" href="#fn-2">2</a></sup></p>
+
+                    <div class="callout-stack">
+                        <a class="callout-link" href="fonts/Sig-Regular.woff2" download="Sig-Regular.woff2">
+                            <div class="callout-inner">
+                                <p>Sig-Regular.woff2<span>21 KB &middot; Webfont</span></p>
+                                <div class="callout-arrow" aria-hidden="true">
+                                    <svg viewBox="0 0 16 16" fill="none">
+                                        <path class="dl-icon"
+                                            d="M8 2.75V10.75M8 10.75L4.75 7.5M8 10.75L11.25 7.5M3.25 13H12.75"
+                                            stroke="currentColor" stroke-width="1.35" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                        <circle class="dl-arc" cx="8" cy="8" r="5.25" stroke="currentColor"
+                                            stroke-width="1.35" stroke-linecap="round" stroke-dasharray="22 12" />
+                                        <path class="dl-check" d="M4.5 8.25L7 10.75L11.75 5.5" pathLength="1"
+                                            stroke="currentColor" stroke-width="1.45" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a class="callout-link" href="fonts/Sig-Regular.otf" download="Sig-Regular.otf">
+                            <div class="callout-inner">
+                                <p>Sig-Regular.otf<span>63 KB &middot; OpenType CFF</span></p>
+                                <div class="callout-arrow" aria-hidden="true">
+                                    <svg viewBox="0 0 16 16" fill="none">
+                                        <path class="dl-icon"
+                                            d="M8 2.75V10.75M8 10.75L4.75 7.5M8 10.75L11.25 7.5M3.25 13H12.75"
+                                            stroke="currentColor" stroke-width="1.35" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                        <circle class="dl-arc" cx="8" cy="8" r="5.25" stroke="currentColor"
+                                            stroke-width="1.35" stroke-linecap="round" stroke-dasharray="22 12" />
+                                        <path class="dl-check" d="M4.5 8.25L7 10.75L11.75 5.5" pathLength="1"
+                                            stroke="currentColor" stroke-width="1.45" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a class="callout-link" href="fonts/Sig-Regular.ttf" download="Sig-Regular.ttf">
+                            <div class="callout-inner">
+                                <p>Sig-Regular.ttf<span>75 KB &middot; TrueType</span></p>
+                                <div class="callout-arrow" aria-hidden="true">
+                                    <svg viewBox="0 0 16 16" fill="none">
+                                        <path class="dl-icon"
+                                            d="M8 2.75V10.75M8 10.75L4.75 7.5M8 10.75L11.25 7.5M3.25 13H12.75"
+                                            stroke="currentColor" stroke-width="1.35" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                        <circle class="dl-arc" cx="8" cy="8" r="5.25" stroke="currentColor"
+                                            stroke-width="1.35" stroke-linecap="round" stroke-dasharray="22 12" />
+                                        <path class="dl-check" d="M4.5 8.25L7 10.75L11.75 5.5" pathLength="1"
+                                            stroke="currentColor" stroke-width="1.45" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <footer>
+                        <h2 id="notes">Colophon</h2>
+                        <p>Sig v1.000. Centerlines expanded with FontForge and finalized with fontTools;
+                            verified with HarfBuzz shaping checks across OTF, TTF, and WOFF2.</p>
+                        <p>Interface set in FT Regola Neue alongside Sig.</p>
+                    </footer>
+
+                    <section data-footnotes="true" class="footnotes">
+                        <h2 id="footnote-label" class="sr-only">Footnotes</h2>
+                        <ol>
+                            <li id="fn-1">
+                                <p>After <code>b</code>, <code>o</code>, <code>v</code>, and <code>w</code>, exits
+                                    lift to a high-waist join (<code>y = -230</code>) and chain seamlessly through words
+                                    like <em>bobby</em>, <em>voodoo</em>, <em>brown</em>, and <em>over</em>. <a
+                                        class="data-footnote-backref" aria-label="Back to reference 1"
+                                        href="#fnref-1">&crarr;</a></p>
+                            </li>
+                            <li id="fn-2">
+                                <p>Released under the <a class="basic-link" href="OFL.txt">SIL Open Font License
+                                        1.1</a>. You may use Sig in personal and
+                                    commercial projects, bundle it in apps, or modify and redistribute derivative fonts.
+                                    <a class="data-footnote-backref" aria-label="Back to reference 2"
+                                        href="#fnref-2">&crarr;</a>
+                                </p>
+                            </li>
+                        </ol>
+                    </section>
+                </article>
+            </main>
+        </div>
+    </div>
+
+    <!-- Mobile floating glass section island -->
+    <div class="en-float" id="floatToc" aria-label="Section navigation">
+        <a class="en-back en-glass" href="#sig" aria-label="Back to top">
+            <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M7 11.5V2.5M7 2.5L3 6.5M7 2.5L11 6.5" stroke="currentColor" stroke-width="1.35"
+                    stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </a>
+        <div class="en-island en-glass" id="tocIsland">
+            <div class="en-island-view">
+                <div class="en-island-rows" id="islandRows">
+                    <div class="en-island-mark" id="islandMark" aria-hidden="true"></div>
+                    <ol id="islandList">
+                        <li><a href="#specimen">Specimen</a></li>
+                        <li><a href="#tester">Tester</a></li>
+                        <li><a href="#in-use">In use</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#waterfall">Waterfall</a></li>
+                        <li><a href="#glyphs">Glyphs</a></li>
+                        <li><a href="#specs">Specs</a></li>
+                        <li><a href="#usage">Usage</a></li>
+                        <li><a href="#download">Download</a></li>
+                    </ol>
+                </div>
+            </div>
+            <button class="en-island-toggle" id="islandToggle" type="button" aria-expanded="false"
+                aria-controls="islandList">
+                <svg class="en-ring" viewBox="0 0 16 16" aria-hidden="true">
+                    <circle cx="8" cy="8" r="6" />
+                    <circle cx="8" cy="8" r="6" />
+                </svg>
+                <span class="en-roll" id="islandLabel">Specimen</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="assets/squircle.js"></script>
+    <script>
+        (function () {
+            "use strict";
+
+            const CSS_SNIPPET = [
+                `@font-face {`,
+                `  font-family: "Sig";`,
+                `  src: url("fonts/Sig-Regular.woff2") format("woff2"),`,
+                `       url("fonts/Sig-Regular.ttf") format("truetype");`,
+                `  font-weight: 400;`,
+                `  font-style: normal;`,
+                `  font-display: swap;`,
+                `}`,
+                ``,
+                `.signature {`,
+                `  font-family: "Sig", cursive;`,
+                `  font-feature-settings: "calt" 1, "liga" 1, "kern" 1;`,
+                `}`,
+            ].join("\n");
+
+            function applySquircles() {
+                if (!window.Squircle) return;
+                document.querySelectorAll(".frame, .code-container pre").forEach((el) => {
+                    const isPaper = el.classList.contains("paper-sheet");
+                    Squircle.apply(el, {
+                        pill: false,
+                        radius: 16,
+                        smoothing: 0.85,
+                        borderWidth: isPaper ? 1 : 0,
+                        preserveSmoothing: true,
+                    });
+                });
+                document.querySelectorAll(".callout-inner").forEach((el) => {
+                    Squircle.apply(el, {
+                        pill: false,
+                        radius: 14,
+                        smoothing: 0.85,
+                        borderWidth: 0,
+                        preserveSmoothing: true,
+                    });
+                });
+                document.querySelectorAll(".fd-tab, .skip-link").forEach((el) => {
+                    Squircle.apply(el, {
+                        pill: true,
+                        smoothing: 0.85,
+                        borderWidth: 0,
+                        preserveSmoothing: true,
+                    });
+                });
+                document.querySelectorAll(".glyph-cell").forEach((el) => {
+                    Squircle.apply(el, {
+                        pill: false,
+                        radius: 10,
+                        smoothing: 0.85,
+                        borderWidth: 0,
+                        preserveSmoothing: true,
+                    });
+                });
+                document.querySelectorAll(".copy-button").forEach((el) => {
+                    Squircle.apply(el, {
+                        pill: false,
+                        radius: 8,
+                        smoothing: 0.85,
+                        borderWidth: 0,
+                        preserveSmoothing: true,
+                    });
+                });
+            }
+
+            async function writeClipboard(text) {
+                if (navigator.clipboard && window.isSecureContext) {
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        return true;
+                    } catch { }
+                }
+                try {
+                    const ta = document.createElement("textarea");
+                    ta.value = text;
+                    ta.setAttribute("readonly", "");
+                    ta.style.position = "fixed";
+                    ta.style.top = "-9999px";
+                    ta.style.opacity = "0";
+                    document.body.appendChild(ta);
+                    ta.select();
+                    const ok = document.execCommand("copy");
+                    document.body.removeChild(ta);
+                    return ok;
+                } catch {
+                    return false;
+                }
+            }
+
+            function initTester() {
+                const input = document.getElementById("testerInput");
+                const sizeRange = document.getElementById("sizeRange");
+                const sizeOut = document.getElementById("sizeOut");
+                const lhRange = document.getElementById("lhRange");
+                const lhOut = document.getElementById("lhOut");
+                const presetBtns = Array.from(document.querySelectorAll(".js-preset"));
+                const frame = input.closest(".frame");
+
+                function autoResize() {
+                    input.style.height = "auto";
+                    input.style.height = Math.max(148, input.scrollHeight) + "px";
+                    if (window.Squircle && frame) {
+                        Squircle.apply(frame, {
+                            pill: false,
+                            radius: 16,
+                            smoothing: 0.85,
+                            borderWidth: 0,
+                            preserveSmoothing: true,
+                        });
+                    }
+                }
+
+                sizeRange.addEventListener("input", () => {
+                    const v = sizeRange.value;
+                    input.style.fontSize = v + "px";
+                    sizeOut.textContent = v + "px";
+                    autoResize();
+                });
+
+                lhRange.addEventListener("input", () => {
+                    const v = Number(lhRange.value).toFixed(2);
+                    input.style.lineHeight = v;
+                    lhOut.textContent = v;
+                    autoResize();
+                });
+
+                input.addEventListener("input", autoResize);
+
+                presetBtns.forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        input.value = btn.dataset.text;
+                        autoResize();
+                    });
+                });
+
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(autoResize);
+                }
+                autoResize();
+            }
+
+            function initGlyphs() {
+                const grid = document.getElementById("glyphGrid");
+                const readout = document.getElementById("glyphReadout");
+                const filterBtns = Array.from(document.querySelectorAll(".js-glyph-filter"));
+
+                const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+                const lower = "abcdefghijklmnopqrstuvwxyz".split("");
+                const digits = "0123456789".split("");
+                const asciiPunct = [
+                    "!", '"', "#", "$", "%", "&", "'", "(", ")", "*", "+", ",", "-", ".", "/",
+                    ":", ";", "<", "=", ">", "?", "@", "[", "\\", "]", "^", "_", "`", "{", "|", "}", "~",
+                ];
+                const extPunct = ["·", "–", "—", "‘", "’", "‚", "“", "”", "„", "•", "…", "ﬀ"];
+                const punct = asciiPunct.concat(extPunct);
+
+                const sets = {
+                    all: upper.concat(lower, digits, punct),
+                    upper,
+                    lower,
+                    digits,
+                    punct,
+                };
+
+                let currentFilter = "all";
+                let resetTimer = null;
+
+                function formatCodePoint(ch) {
+                    return "U+" + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, "0");
+                }
+
+                function render(filter) {
+                    currentFilter = filter;
+                    const list = sets[filter] || sets.all;
+                    readout.textContent = `${list.length} visible`;
+                    grid.innerHTML = "";
+
+                    list.forEach((ch) => {
+                        const cell = document.createElement("button");
+                        cell.type = "button";
+                        cell.className = "glyph-cell";
+                        cell.textContent = ch;
+                        const cp = formatCodePoint(ch);
+                        cell.setAttribute("aria-label", `${ch} (${cp}), click to copy`);
+
+                        cell.addEventListener("mouseenter", () => {
+                            readout.textContent = `${ch}  ${cp}`;
+                        });
+
+                        cell.addEventListener("focus", () => {
+                            readout.textContent = `${ch}  ${cp}`;
+                        });
+
+                        cell.addEventListener("click", async () => {
+                            await writeClipboard(ch);
+                            grid.querySelectorAll(".glyph-cell[data-copied]").forEach((el) => {
+                                el.removeAttribute("data-copied");
+                            });
+                            cell.setAttribute("data-copied", "true");
+                            readout.textContent = `Copied ${ch}  ${cp}`;
+                            clearTimeout(resetTimer);
+                            resetTimer = setTimeout(() => {
+                                cell.removeAttribute("data-copied");
+                                readout.textContent = `${(sets[currentFilter] || sets.all).length} visible`;
+                            }, 1400);
+                        });
+
+                        grid.appendChild(cell);
+                    });
+
+                    applySquircles();
+                }
+
+                grid.addEventListener("mouseleave", () => {
+                    readout.textContent = `${(sets[currentFilter] || sets.all).length} visible`;
+                });
+
+                filterBtns.forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+                        render(btn.dataset.filter);
+                    });
+                });
+
+                render("all");
+            }
+
+            function initCopyButton() {
+                const copyBtn = document.getElementById("copyBtn");
+                const copyFront = document.getElementById("copyFront");
+                const copyBack = document.getElementById("copyBack");
+                const copyMaskRect = document.getElementById("copyMaskRect");
+                const copyCheck = document.getElementById("copyCheck");
+                let copyTimer = null;
+                let copyRaf = 0;
+
+                function easeOutCubic(t) {
+                    return 1 - Math.pow(1 - t, 3);
+                }
+
+                function clamp01(t) {
+                    return Math.min(1, Math.max(0, t));
+                }
+
+                function applyCopyMorph(rectT, checkT) {
+                    const size = 10.5 + 4 * rectT;
+                    const rx = 2 + 5.25 * rectT;
+                    const offset = -4 * rectT;
+
+                    copyFront.setAttribute("width", size.toFixed(3));
+                    copyFront.setAttribute("height", size.toFixed(3));
+                    copyFront.setAttribute("rx", rx.toFixed(3));
+                    copyFront.setAttribute("y", (8.75 + offset).toFixed(3));
+
+                    copyMaskRect.setAttribute("width", size.toFixed(3));
+                    copyMaskRect.setAttribute("height", size.toFixed(3));
+                    copyMaskRect.setAttribute("rx", rx.toFixed(3));
+                    copyMaskRect.setAttribute("y", (8.75 + offset).toFixed(3));
+
+                    copyBack.setAttribute("width", size.toFixed(3));
+                    copyBack.setAttribute("height", size.toFixed(3));
+                    copyBack.setAttribute("rx", rx.toFixed(3));
+                    copyBack.setAttribute("x", (8.75 + offset).toFixed(3));
+
+                    copyCheck.setAttribute("opacity", checkT > 0.001 ? "1" : "0");
+                    copyCheck.setAttribute("stroke-dashoffset", (1 - checkT).toFixed(4));
+                }
+
+                function animateCopyState(toCopied) {
+                    cancelAnimationFrame(copyRaf);
+                    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                        applyCopyMorph(toCopied ? 1 : 0, toCopied ? 1 : 0);
+                        return;
+                    }
+                    const start = performance.now();
+                    const total = toCopied ? 190 : 250;
+
+                    function step(now) {
+                        const elapsed = now - start;
+                        let rectT;
+                        let checkT;
+
+                        if (toCopied) {
+                            rectT = easeOutCubic(clamp01(elapsed / 120));
+                            checkT = clamp01((elapsed - 90) / 100);
+                        } else {
+                            checkT = 1 - clamp01(elapsed / 100);
+                            rectT = 1 - easeOutCubic(clamp01((elapsed - 130) / 120));
+                        }
+
+                        applyCopyMorph(rectT, checkT);
+                        if (elapsed < total) copyRaf = requestAnimationFrame(step);
+                    }
+
+                    copyRaf = requestAnimationFrame(step);
+                }
+
+                copyBtn.addEventListener("click", async () => {
+                    await writeClipboard(CSS_SNIPPET);
+                    copyBtn.setAttribute("data-copied", "true");
+                    copyBtn.setAttribute("aria-label", "Copied");
+                    animateCopyState(true);
+                    clearTimeout(copyTimer);
+                    copyTimer = setTimeout(() => {
+                        copyBtn.setAttribute("data-copied", "false");
+                        copyBtn.setAttribute("aria-label", "Copy CSS snippet");
+                        animateCopyState(false);
+                    }, 2000);
+                });
+            }
+
+            function initMockups() {
+                const stage = document.getElementById("mockStage");
+                if (!stage) return;
+                const inkBtns = Array.from(document.querySelectorAll(".js-ink"));
+                const paperBtns = Array.from(document.querySelectorAll(".js-paper"));
+                const signInput = document.getElementById("mockSignInput");
+                const signName = document.getElementById("mockSignName");
+
+                inkBtns.forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        stage.setAttribute("data-ink", btn.dataset.ink);
+                        inkBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+                    });
+                });
+
+                paperBtns.forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        stage.setAttribute("data-paper", btn.dataset.paper);
+                        paperBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+                    });
+                });
+
+                if (signInput && signName) {
+                    signInput.addEventListener("input", () => {
+                        const val = signInput.value.trim();
+                        signName.textContent = val || "Unsigned";
+                    });
+                }
+            }
+
+            function initToc() {
+                const sectionIds = ["specimen", "tester", "in-use", "features", "waterfall", "glyphs", "specs", "usage", "download"];
+                const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+                const railLinks = Array.from(document.querySelectorAll("#tocRail a"));
+                const islandLinks = Array.from(document.querySelectorAll("#islandList a"));
+                const floatToc = document.getElementById("floatToc");
+                const tocIsland = document.getElementById("tocIsland");
+                const islandToggle = document.getElementById("islandToggle");
+                const islandLabel = document.getElementById("islandLabel");
+                const islandRows = document.getElementById("islandRows");
+                const islandMark = document.getElementById("islandMark");
+
+                function setActive(id) {
+                    let label = "Specimen";
+                    railLinks.concat(islandLinks).forEach((a) => {
+                        const match = a.getAttribute("href") === `#${id}`;
+                        if (match) {
+                            a.setAttribute("data-now", "");
+                            label = a.textContent;
+                        } else {
+                            a.removeAttribute("data-now");
+                        }
+                    });
+                    if (islandLabel) islandLabel.textContent = label;
+                }
+
+                function updateScroll() {
+                    const y = window.scrollY;
+                    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                    const progress = Math.min(1, Math.max(0, y / max));
+                    if (tocIsland) tocIsland.style.setProperty("--en-read", progress.toFixed(4));
+
+                    if (floatToc) {
+                        if (y > 140) {
+                            floatToc.setAttribute("data-on", "");
+                        } else {
+                            floatToc.removeAttribute("data-on");
+                            if (tocIsland) tocIsland.removeAttribute("data-open");
+                            if (islandToggle) islandToggle.setAttribute("aria-expanded", "false");
+                        }
+                    }
+
+                    let current = sections[0]?.id || "specimen";
+                    const marker = y + 180;
+                    for (const el of sections) {
+                        if (el.getBoundingClientRect().top + window.scrollY <= marker) {
+                            current = el.id;
+                        }
+                    }
+                    setActive(current);
+                }
+
+                function closeIsland() {
+                    if (tocIsland) tocIsland.removeAttribute("data-open");
+                    if (islandMark) islandMark.removeAttribute("data-on");
+                    if (islandToggle) islandToggle.setAttribute("aria-expanded", "false");
+                }
+
+                if (islandToggle && tocIsland) {
+                    islandToggle.addEventListener("click", () => {
+                        if (tocIsland.hasAttribute("data-open")) {
+                            closeIsland();
+                        } else {
+                            tocIsland.setAttribute("data-open", "");
+                            islandToggle.setAttribute("aria-expanded", "true");
+                        }
+                    });
+                }
+
+                islandLinks.forEach((a) => {
+                    a.addEventListener("mouseenter", () => {
+                        if (!islandMark) return;
+                        const offsetY = a.offsetTop + (a.offsetParent ? a.offsetParent.offsetTop : 0);
+                        islandMark.style.height = `${a.offsetHeight}px`;
+                        islandMark.style.transform = `translateY(${offsetY}px)`;
+                        islandMark.setAttribute("data-on", "");
+                        if (window.Squircle) {
+                            Squircle.apply(islandMark, {
+                                pill: false,
+                                radius: 10,
+                                smoothing: 0.85,
+                                borderWidth: 0,
+                                preserveSmoothing: true,
+                            });
+                        }
+                    });
+                    a.addEventListener("click", closeIsland);
+                });
+
+                if (islandRows) {
+                    islandRows.addEventListener("mouseleave", () => {
+                        if (islandMark) islandMark.removeAttribute("data-on");
+                    });
+                }
+
+                document.addEventListener("click", (e) => {
+                    if (tocIsland && !tocIsland.contains(e.target)) closeIsland();
+                });
+
+                document.addEventListener("keydown", (e) => {
+                    if (e.key === "Escape") closeIsland();
+                });
+
+                document.querySelectorAll('a[href^="#"]').forEach((a) => {
+                    a.addEventListener("click", () => {
+                        const hash = a.getAttribute("href");
+                        if (!hash || hash === "#sig" || a.classList.contains("en-back")) return;
+                        const el = document.querySelector(hash);
+                        if (!el) return;
+                        el.classList.remove("target");
+                        void el.offsetWidth;
+                        el.classList.add("target");
+                        setTimeout(() => el.classList.remove("target"), 4500);
+                    });
+                });
+
+                window.addEventListener("scroll", updateScroll, { passive: true });
+                window.addEventListener("resize", updateScroll, { passive: true });
+                updateScroll();
+            }
+
+            function initDownloadFeedback() {
+                document.querySelectorAll(".callout-link[download]").forEach((link) => {
+                    let t1 = null;
+                    let t2 = null;
+                    link.addEventListener("click", () => {
+                        clearTimeout(t1);
+                        clearTimeout(t2);
+                        link.setAttribute("data-dl", "loading");
+                        t1 = setTimeout(() => {
+                            link.setAttribute("data-dl", "done");
+                            t2 = setTimeout(() => {
+                                link.removeAttribute("data-dl");
+                            }, 1600);
+                        }, 680);
+                    });
+                });
+            }
+
+            function boot() {
+                initTester();
+                initMockups();
+                initGlyphs();
+                initCopyButton();
+                initDownloadFeedback();
+                initToc();
+                applySquircles();
+
+                if (window.ResizeObserver) {
+                    const ro = new ResizeObserver(applySquircles);
+                    document.querySelectorAll(".frame, .code-container pre, .callout-inner").forEach((el) => ro.observe(el));
+                } else {
+                    window.addEventListener("resize", applySquircles);
+                }
+
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(applySquircles);
+                }
+                window.addEventListener("load", applySquircles);
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", boot);
+            } else {
+                boot();
+            }
+        })();
+    </script>
+</body>
+
+</html>

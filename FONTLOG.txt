@@ -1,0 +1,53 @@
+FONTLOG for Sig
+================
+
+Basic information
+-----------------
+Font Family: Sig
+Style: Regular (Weight 400, stroke width 70 / 1000 UPM)
+License: SIL Open Font License 1.1
+Author: Dev Chauhan
+
+Design overview
+---------------
+Sig is an original, monoline, connected signature-style script font built from
+hand-crafted centerline paths (sources/glyphs-v2.json) with round caps and round
+joins, open counters, tall narrow ascender loops (b f h k l), relaxed humped
+arches (h m n), and expressive capitals (including a curled signature D).
+
+Every lowercase letter connects seamlessly at (0, -140) -> (advance, -140) in
+Y-down source space, with automatic contextual high-waist joins at y=-230 after
+b, o, v, and w.
+
+Release history
+---------------
+28 December 2026 - Version 1.000
+- Initial release built from sources/glyphs-v2.json (79 base glyphs, stroke 70,
+  join y=-140), expanded to 351 generated centerline glyphs.
+- Character coverage: full printable ASCII (U+0020-U+007E), NBSP, curly and low
+  quotes, en/em dashes, ellipsis, middle dot, bullet, and U+FB00 ff ligature.
+  108 Unicode-mapped characters in the final cmap.
+- Added 272 auto-cursive variants:
+  * init / fina entry and lift-off strokes for all lowercase letters, plus
+    combined init_fina forms (active by default via calt)
+  * high / out / mid / high_fina / out_init high-waist join system after b, o,
+    v, and w
+  * contextual final forms for doubled letters c d e g l m n p r s
+  * connected capital variants A.conn-Z.conn whose exits land on the
+    baseline join for all 676 capital+lowercase pairs (active via calt),
+    with individually curved connector strokes tuned per capital
+  * liga flowing ligatures ff and tt with init, high-waist, and word-final forms
+  * GDEF glyph classes and 12 ligature caret midpoints
+  * 21 zero-inflection connected capitals (including S, N, O, V, W);
+    D F I P T remain cleanly disconnected and kerned
+  * exact mirrored quotes/curly quotes/low quotes, parens, brackets, braces,
+    angles, and slashes; optically centered digits 0-9
+  * kern 1,488 generated kerning rules (UC+UC, disconnected caps, ss01/salt, punct)
+- Built in a single Regular (400) weight as OTF (360 glyphs), TTF (362 glyphs),
+  and WOFF2 (362 glyphs).
+- Vertical metrics: UPM 1000, ascender 900, descender -440, lineGap 0,
+  x-height 300, cap-height 720 (zero clipping across all glyphs).
+- Added TrueType smart-dropout prep program, gasp 0x000F, valid CFF BlueValues/
+  BlueScale, synced UnderlinePosition, .notdef width 500, and removed inner
+  pinhole void contours.
+- QA: scripts/qa_verify.py and scripts/qa_hard.py pass all checks.
