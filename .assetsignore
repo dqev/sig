@@ -1,0 +1,12 @@
+.git
+.vscode
+.DS_Store
+.assetsignore
+assets/.DS_Store
+assets/README.txt
+build
+scripts
+sources
+worker.js
+cloudflare.config.ts
+CNAME
